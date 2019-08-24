@@ -114,3 +114,28 @@ ADDRESS | CONTENTS | MEANING _(* not actually stored)_
 12      |     0    | _R4 pin 2_
 
 Each component record contains an offset into this table; and the footprint has a number of pins associated with it, so we can easily find directly the circuit node to which any pin of a given component is connected; or step through all the pins of a component, finding the circuit nodes to which each one is connected and stopping after the last one.
+
+This is the actual sample wiring list used by the initial version of the test suite:
+
+```
+CN1 11 0 MOLEX2X.1 * HM2X1
+D1 11 9 1N4007 * D1A4X1
+D2 10 11 1N4007 * D1A4X1
+C1 9 0 100U * CE5X1
+C2 0 10 100U * CE5X1
+R1 9 8 100 * RQ4X1
+R2 4 10 100 * RQ4X1
+ZD1 0 8 BZV84C6V8 * D1A4X1
+ZD2 4 0 BZV84C6V8 * D1A4X1
+C3 8 0 100N * CP2X1
+C4 0 4 100N * CP2X1
+IC1 1 2 3 4 5 6 7 8 LM2904 * DIP8
+PL2 12 0 MOLEX2X.1 * HM2X1
+R3 1 2 1M * RQ4X1
+R4 2 0 100K * RQ4X1
+R5 12 3 100K * RQ4X1
+C6 1 13 10N * CP2X1
+PL3 13 0 MOLEX2X.1 * HM2X1
+R6 5 0 100K * RQ4X1
+R7 6 0 100K * RQ4X1
+```
