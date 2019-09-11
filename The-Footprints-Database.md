@@ -8,8 +8,8 @@ The footprints database consists of a number of records, each having:
 Each pin within a footprint has a record with the following fields:
 * X co-ordinate relative to centre
 * Y co-ordinate relative to centre
-* Top side pad
-* Underside pad
+* Mounted side pad
+* Opposite side pad
 * Hole size
 
 Each instruction in the silkscreen plotting sequence has the following fields:
@@ -54,8 +54,8 @@ Each pin is described by a 5-byte record.  The simple use of the `(ZP),Y` addres
 BYTES | BITS | MEANING
 ------|------|--------
 0-2   |      | X, Y co-ordinate of pin relative to centre
-3     | 4-7  | Top side pad style
-3     | 0-3  | Underside pad style
+3     | 4-7  | Mounted side pad style
+3     | 0-3  | Opposite side pad style
 4     |      | Drill size
 
 Pad styles refer to D-codes in the table:
