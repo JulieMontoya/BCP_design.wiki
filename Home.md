@@ -1,1 +1,18 @@
 Welcome to the BCP_design wiki!
+
+# Special Notes for L.PUT25
+
+`L.PUT25` is a technology preview.  You can do the usual stuff as in earlier versions of the placement test.  There is a pre-saved wiring list with a mix of SMD and through-hole parts; because why not?
+
+```
+RUN:REM set up variables and load machine code
+GOTO 2200:REM for MODE 4
+GOTO 2300:REM for MODE 3
+GOTO 3800:REM if you want to place components manually
+GOTO 4800:REM draw footprints on screen at saved locations
+GOTO 14200:REM start routing
+```
+
+Select a component and pin where the track begins  (e.g. Q1 1).  Press SPACE to select the ending pad  (from among pads connected to the starting one)  then RETURN when you have the desired destination.  Use Z, X, :, / to move around, 7, 8, 9 to select step size, RETURN to add a vertex, @ to add a vertex and complete the track to the ending pad.  `GOTO14290` to go around again without redisplaying the menu.
+
+It doesn't actually store any routing co-ordinates yet, unfortunately, so your masterpieces will be lost for all time  :(  There is too much BASIC here; I really need to compact some of it down into assembly language.
