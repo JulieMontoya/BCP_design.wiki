@@ -46,6 +46,6 @@ Import `L.PUT23` onto the target system. `*EXEC L.MINVARS` to import the variabl
 
 `L.PUT25` is a technology preview.  You can do the usual PUT stuff.  If you `VDU28,0,7,19,0` to define a text window at the top of the screen  (or anywhere else it won't get in the way of your design)  then `GOTO14200` you can see the track routing demo.
 
-Select a component and pin where the track begins.  Press SPACE to select the ending pad  (from among pads connected to the starting one)  then RETURN when you have the desired destination.  Use Z, X, :, / to move around, RETURN to add a vertex, @ to add a vertex and complete the track to the ending pad.  `GOTO14290` to go around again without the menu.
+Select a component and pin where the track begins.  Press SPACE to select the ending pad  (from among pads connected to the starting one)  then RETURN when you have the desired destination.  Use Z, X, :, / to move around, 7, 8, 9 to select step size, RETURN to add a vertex, @ to add a vertex and complete the track to the ending pad.  `GOTO14290` to go around again without redisplaying the menu.
 
 It doesn't actually store any routing co-ordinates yet, unfortunately, so your masterpieces will be lost for all time  :(  There is too much BASIC here; I really need to compact some of it down into assembly language.
