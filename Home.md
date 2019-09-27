@@ -8,6 +8,7 @@ Welcome to the BCP_design wiki!
 RUN:REM set up variables and load machine code
 GOTO 2200:REM for MODE 4
 GOTO 2300:REM for MODE 3
+?&AE1=247:REM to suppress drawing of top copper layer
 GOTO 3800:REM if you want to place components manually
 GOTO 4800:REM draw footprints on screen at saved locations
 GOTO 14200:REM start routing
