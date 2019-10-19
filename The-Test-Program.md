@@ -48,3 +48,34 @@ F : Forget -- abandon placing part and select another
 There is no way _yet_ to reposition the viewport or change the scale _except_ by escaping out of the program and adjusting the relevant memory locations.  The co-ordinate system handling code is already working in readyness for that if you want to try it, though.
 
 If you do escape out of the program, you can use `PROCsave_wl(filename$,length%)` to save the current wiring list file; it will insert the directory prefix D.  (The need for the length parameter is an ugly temporary hack.  The file produced by the test program was &300 bytes long; substitute any value you may have changed it to, if you edited it and made a different wiring list.)  You can load a wiring list back with `PROCload_wl(filename$)`.  `GOTO3880` will resume execution without removing anything from the screen.  `GOTO3800` will clear the screen and start again.  (You should be able to redraw parts by selecting them and just placing them down without moving them). _The 3880 is subject to change, so be sure to LIST the program and check for yourself before you create anything irreplaceable._
+
+## The Routing Demo
+
+This allows you to select vertices along a route, although it does not yet store anything .....  It works like an elastic band running around a series of pegs.  You enter a starting component and pin, such as `R1 2` and it will be connected to another pin on the same circuit node.  Press N to select the next connected pin.  Press ENTER to add a vertex, which will be used as the new starting point.  Press @ to add the final vertex and complete the route.
+
+Unfortunately, at this stage, it does not actually store the routing data anywhere  (you can't even back up).
+
+## KEYS
+
+**Z**, **X**, **:**, **/** : directions.
+
+7 : 0.127mm.  / 5th. grid
+
+8 : 0.635mm. / 25th. grid
+
+9 : 1.27mm.  / 50th. grid
+
+0 : 2.54mm. / 100th. grid
+
+F : Forget -- abandon routing
+
+R : Toggle "rat nest" lines for selected node
+
+**Space** : Display co-ordinates (in thou)
+
+**@** : Add vertex and complete route
+
+**Return** : Add vertex
+
+
+
