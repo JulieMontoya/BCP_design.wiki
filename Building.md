@@ -40,11 +40,17 @@ The database library is small enough still for its test suite still to be integr
 
 ## The Placement Test Program
 
-Import `L.PUT23` onto the target system. `*EXEC L.MINVARS` to import the variables dumped from the database code build.  RUN then `GOTO 3800` to begin!
+Import `L.PUT32` onto the target system. `*EXEC L.MINVARS` to import the variables dumped from the database code build.  `RUN` then `GOTO 3800` to begin!
 
-# Special Notes for L.PUT25
+## The report generator
 
-`L.PUT25` is a technology preview.  You can do the usual stuff as in earlier versions of the placement test.  There is a pre-saved wiring list with a mix of SMD and through-hole parts; because why not?
+Import `L.REP10` onto the target system. `*EXEC L.MINVARS` to import the variables dumped from the database code build.
+`Z%=4` for underside copper, `Z%=8` for topside copper.
+`RUN` then `GOTO 14200`.
+
+# Special Notes for L.PUT32
+
+`L.PUT32` is a bit of a technology preview.  You can do the usual stuff as in earlier versions of the placement test.  There is a pre-saved wiring list with a mix of SMD and through-hole parts; because why not?
 
 ```
 RUN:REM set up variables and load machine code
@@ -55,6 +61,6 @@ GOTO 4800:REM draw footprints on screen at saved locations
 GOTO 14200:REM start routing
 ```
 
-Select a component and pin where the track begins  (e.g. Q1 1).  Press SPACE to select the ending pad  (from among pads connected to the starting one)  then RETURN when you have the desired destination.  Use Z, X, :, / to move around, 7, 8, 9 to select step size, RETURN to add a vertex, @ to add a vertex and complete the track to the ending pad.  `GOTO14290` to go around again without redisplaying the menu.
+Select a component and pin where the track begins  (e.g. Q1 1).  A blinking line will be drawn from the selected starting point, to the current vertex, to another pad connected to the same circuit node.  (_This is an improvement on earlier behaviour, where you used to have to select a pad and_ then _begin adding vertices._)  Use Z, X, :, / to move around, 7, 8, 9 to select step size, N to select next connected pad, R to toggle "rat nest" lines, RETURN to add a vertex  (which will be used as the new starting point),  @ to add a vertex and complete the track to the ending pad.  `GOTO14290` to go around again without redisplaying the menu.
 
-It doesn't actually store any routing co-ordinates yet, unfortunately, so your masterpieces will be lost for all time  :(  There is too much BASIC here; I really need to compact some of it down into assembly language.
+It doesn't actually store any routing co-ordinates yet, unfortunately, so your masterpieces will be lost for all time -- you can't even backspace yet  :(  Although some of the necessary assembly code to store and retrieve route vertices is written already .....
