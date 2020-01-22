@@ -9,3 +9,7 @@ A collection of mathematical routines called from elsewhere in the program.
 **sub16** -- 16-bit set carry and subtract.  The address given by wkspace+X contains the minuend initially, which will be replaced by the difference.  The address given by wkspace+Y contains the subtrahend.  On exit, both X and Y will have been increased by 2 from their initial values.  Z, C, N and V will be correct for the subtraction.
 
 **sbc16** -- alternative entry point after the initial SEC.
+
+## PROGRAM OUTPUT
+
+When the program is `RUN`, it assembles the maths library code in memory.  After a silent first pass, the assembler code is displayed on screen; press the SHIFT key to allow it to scroll.  When the code is finished assembling, the program displays  (but does not execute)  a *SAVE statement with the correct starting address, length, execution address  (aimed at the first `RTS` instruction)  and reload address, and another similar statement for the variable workspace; then halts with a `STOP` statement.  Use the cursor up and COPY keys to copy the `*SAVE` commands.  Then resume execution with `GOTO ERL+10`.  This will generate a `*SPOOL` file on disk containing BASIC statements to initialise variables corresponding to the entry points within the machine code.  This can then be read with `*EXEC` into any subsequent programs which make use of the maths subroutines.
