@@ -1,46 +1,57 @@
 _Note: Do all this in  one session.  This is assuming a Model B.  You may wish to relocate the code for use on a Master 128 or 6502 second processor._
 
+## The Mathematics Library
+
+First build the maths library.  The version presented is for a Model B.  It should run fine as-is on a Master, but you may wish to change S% so as to fit at the very top end of RAM.
+
+The file `L.MTH02SC` is the `*SPOOL`ed listing of the BASIC source code for the maths library.  Get it onto a disc image somehow  (see my project [DFSBuster](https://github.com/JulieMontoya/DFSBuster) if you have nothing better ;))  Enter `NEW` to clear any program, `*EXEC` the source listing and `SAVE` the resulting BASIC program to disc.
+
+When you `RUN` the program, the code will be assembled  (press SHIFT to scroll the screen).  When the assembler finishes, the program will `STOP`.  Two `*SAVE` commands will be displayed on screen, to save the machine code and the program workspace respectively.  Note they are just there for show, and not actually executed!  You should use the cursor to copy these commands.  Now `GOTO ERL+10` -- this will restart the program.  A file `L.M2VARS` will be generated.  This is needed to seed the next program: it consists mainly of a series of variable definitions for the entry points for these subroutines, plus some additional setup code.
+
 ## The Graphics Library
 
-First build the graphics library.  The version presented is for a Model B.  It should run fine as-is on a Master, but you may wish to change S% to &7800 so as to fit at the very top end of RAM.
+Build the graphics library -- which calls the maths library -- as follows:
 
-The file `L.GFX37SC` is the `*SPOOL`ed listing of the BASIC source code for the graphics library.  Get it onto a disc image somehow  (see my project [DFSBuster](https://github.com/JulieMontoya/DFSBuster) if you have nothing better ;))  Enter `NEW` to clear any program, `*EXEC` the source listing and `SAVE` the resulting BASIC program to disc.
+```
+NEW
+*EXEC L.GFX44SC
+*EXEC L.M2VARS
+SAVE"GFX44SC"
+RUN
+*| when program stops, copy the *SAVE command from screen
+GOTO ERL+10
+```
 
-When you RUN the BASIC program, it will end with a STOP statement.  Use the cursor to copy the *SAVE commands shown on screen  (they are just there for show and not actually executed).  Enter `GOTO ERL+10` to continue from the next line after the STOP statement.  This will automatically `*SPOOL` a dump of the program's variables as `L.G31VARS`, which should be integrated into the test suite.
-
-Next build the graphics test suite.  The listing file is `L.GFX37TS`.  Get this onto a disc image, `NEW` and `*EXEC` it.  Now `*EXEC` the file generated above to import the variable values.  You are now ready to `SAVE` and `RUN` the test suite program.
-
-The GTS also generates and saves a footprint data file which will be needed later.
+We read in the source file, import the variables from the maths library, save the composite file, assemble the code, save the code, and then generate another variable dump.
 
 ## The Database Library
 
-To build the database library, enter `NEW` followed by `*EXEC L.DBM39SC` and then `*EXEC L.G37VARS` to import the variables set up in the graphics library.  You will now need to make some changes, and set up one of the "permanent" variables H% which influences the build process:
+```
+NEW
+*EXEC L.DBM51SC.2
+*EXEC L.M2VARS
+*EXEC L.G44VARS
+SAVE"DBM51SC"
+RUN
+*| when program stops, copy the *SAVE command from screen
+GOTO14000
+```
+
+This generates a variables file `L.MV51` suitable for the demonstration program  (which also is being used as a test suite).
+
+## The Demonstration Program
 
 ```
-10MODE7
-20
-30
-40
-H%=0
+NEW
+*EXEC L.PUT53
+*EXEC L.MV51
+SAVE"PUT53"
 RUN
 ```
 
-It also will end with a STOP statement.
+To run in MODE 4, `GOTO2200` or to run in MODE 5, `GOTO2300`.  Then `GOTO3800` to begin placing components. `GOTO4800` draws all components in the design.  `GOTO14200` to route tracks.  Select a component and pin where the track begins  (e.g. Q1 1).  A blinking line will be drawn from the selected starting point, to the current vertex, to another pad connected to the same circuit node.  Use Z, X, :, / to move around, 7, 8, 9 to select step size, N to select next connected pad, R to toggle "rat nest" lines, RETURN to add a vertex  (which will be used as the new starting point),  @ to add a vertex and complete the track to the ending pad.  `GOTO14290` to go around again without redisplaying the menu.
 
-The database library is small enough still for its test suite still to be integrated in with its source code.  The test suite builds a sample wiring list file.  It will be necessary to run the program twice:  the first time assembling the code to run _in situ_ and enable the test suite to be run and the sample wiring table generated; the second time assembling the code to run from its intended location.  Use the cursor to copy the *SAVE commands shown on screen and enter `GOTO ERL+10` to continue from the next line after the STOP statement.  This will *SPOOL a dump of only the variables generated in this program, on statements with higher line numbers than those generated by the previous program.
-
-*(NB:  My latest changes may have broken this!  If so, just use a wiring list saved out of an earlier version; the data format has not changed yet.  Recreate the trashed file if necessary, and proceed from step 3.)*
-
-1. `RUN` the program with `H%=0`.  This assembles the code to run from its temporary location.  We can do this, as long as we do not attempt to call anything from the graphics library.
-2. `GOTO13000` to build the sample wiring list.  Copy the `*SAVE` command shown on screen to save the wiring list file.
-3. Set `H%=4` and `RUN` the program again.  This assembles the code to run from its proper location.
-4. Copy the `*SAVE` command shown on screen to save the assembled machine code.
-5. `GOTO ERL+10` to create the full variable dump.
-6. `GOTO9600` to create the minimal variable dump.
-
-## The Placement Test Program
-
-Import `L.PUT32` onto the target system. `*EXEC L.MINVARS` to import the variables dumped from the database code build.  `RUN` then `GOTO 3800` to begin!
+It doesn't actually store any routing co-ordinates yet, unfortunately, so your masterpieces will be lost for all time -- you can't even backspace yet  :(  Although some of the necessary assembly code to store and retrieve route vertices is written already .....
 
 ## The report generator
 
@@ -48,19 +59,3 @@ Import `L.REP10` onto the target system. `*EXEC L.MINVARS` to import the variabl
 `Z%=4` for underside copper, `Z%=8` for topside copper.
 `RUN` then `GOTO 14200`.
 
-# Special Notes for L.PUT32
-
-`L.PUT32` is a bit of a technology preview.  You can do the usual stuff as in earlier versions of the placement test.  There is a pre-saved wiring list with a mix of SMD and through-hole parts; because why not?
-
-```
-RUN:REM set up variables and load machine code
-GOTO 2200:REM for MODE 4
-GOTO 2300:REM for MODE 3
-GOTO 3800:REM if you want to place components manually
-GOTO 4800:REM draw footprints on screen at saved locations
-GOTO 14200:REM start routing
-```
-
-Select a component and pin where the track begins  (e.g. Q1 1).  A blinking line will be drawn from the selected starting point, to the current vertex, to another pad connected to the same circuit node.  (_This is an improvement on earlier behaviour, where you used to have to select a pad and_ then _begin adding vertices._)  Use Z, X, :, / to move around, 7, 8, 9 to select step size, N to select next connected pad, R to toggle "rat nest" lines, RETURN to add a vertex  (which will be used as the new starting point),  @ to add a vertex and complete the track to the ending pad.  `GOTO14290` to go around again without redisplaying the menu.
-
-It doesn't actually store any routing co-ordinates yet, unfortunately, so your masterpieces will be lost for all time -- you can't even backspace yet  :(  Although some of the necessary assembly code to store and retrieve route vertices is written already .....
