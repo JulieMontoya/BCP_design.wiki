@@ -1,3 +1,13 @@
+## bcpdemo2.ssd ##
+
+This contains the build files up to version 23 of the new "playable demo".
+
+## bcpdemo3.ssd ##
+
+This contains the new version of the design application code and build files, and version 27 of the demo which now begins to implement [the command language](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language)  (which see for keys).
+
+# The Full Build Process  (for masochists)
+
 _Note: Do all this in  one session.  This is assuming a Model B.  You may wish to relocate the code for use on a Master 128 or 6502 second processor._
 
 ## The Mathematics Library
