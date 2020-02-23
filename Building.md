@@ -39,13 +39,27 @@ GOTO14000
 
 This generates a variables file `L.MV51` suitable for the demonstration program  (which also is being used as a test suite).
 
+## The design application
+
+```
+NEW
+*EXEC L.DES04SC
+*EXEC L.M3VARS
+*EXEC L.G44VARS
+*EXEC L.D54VARS
+SAVE "DES04SC"
+RUN
+PROCev
+*| copy the `*SAVE` command to save the code
+```
+
 ## The Demonstration Program
 
 ```
 NEW
-*EXEC L.PUT53
-*EXEC L.MV51
-SAVE"PUT53"
+*EXEC L.DT28
+*EXEC L.MV54
+SAVE"DT28"
 RUN
 ```
 
