@@ -43,3 +43,9 @@ _F : Forget -- abandon placing part and select another_
 
 _This will allow you to route connections.  W R2 1 begins routing from R2 pin 1.  W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2 already selected as destination._
 
+_F : Forget -- abandon wiring.  (Rat nest lines will remain on screen.  This is deliberate!)_
+
+_N : Next pin connected to same circuit node_
+
+_R : Toggle "rat nest" lines for selected node_
+
