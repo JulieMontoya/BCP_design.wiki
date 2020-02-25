@@ -2,7 +2,7 @@ Commands consist of a letter, a series of optional modifiers, and optional param
 
 ## DRAW (D)
 
-The D command takes no modifiers and no parameters.  It simply draws all components within the viewport.
+The D command takes no modifiers and no parameters.  It simply draws all components that are visible within the viewport.
 
 _D {component} e.g. D R1 will draw just that component._
 
@@ -25,7 +25,7 @@ The M command moves components about on screen.  It expects a component designat
 
 **Z**, **X**, **:**, **/** : directions.
 
-**1**, **2***, **3**, **4** : set rotation angle (0, 90°, 180°, 270°)
+**1**, **2**, **3**, **4** : set rotation angle (0, 90°, 180°, 270°)
 
 **5** : place on topside
 
@@ -39,6 +39,17 @@ _F : Forget -- abandon placing part and select another_
 
 **Return** : Place Part  (i.e., store its position, angle and side into the wiring list)
 
+## RAT NEST (R)
+
+The **R** command draws "rat nest" lines showing which component pins are connected to each other.  These are drawn with an "inverting" action so they can be removed by drawing them again.  It does not take any modifiers, but it can take several different kinds of parameters as follows:
+
+* **R {node no}** -- draws rat nest lines for a particular numbered circuit node  (refer to your scribbled-on wiring diagram ;) )
+* **R {component} {pin}** -- draws rat nest lines connected to a particular pin of a particular component.  
+* **R {component}** -- draws rat nest lines connected to _all_ pins of a particular component.
+* **R** -- draws all rat nets lines.
+
+_* **R {component} {pin} {pin} ...** -- draws rat nest lines connected to each given pin of the component._
+
 ## WIRE (W)
 
 _This will allow you to route connections.  W R2 1 begins routing from R2 pin 1.  W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2 already selected as destination._
@@ -47,5 +58,8 @@ _F : Forget -- abandon wiring.  (Rat nest lines will remain on screen.  This is 
 
 _N : Next pin connected to same circuit node_
 
+_T : Save this point to tee-off from in future_
+
 _R : Toggle "rat nest" lines for selected node_
 
+_@ : Join to destination without adding a new vertex, and save route_
