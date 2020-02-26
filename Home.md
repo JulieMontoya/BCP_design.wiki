@@ -1,5 +1,15 @@
 Welcome to the BCP_design wiki!
 
+# Demo Disc Images
+
+## bcpdemo2.ssd ##
+
+This contains the build files up to version 23 of the new "playable demo".
+
+## bcpdemo3.ssd ##
+
+This contains the new version of the design application code and build files, and version 27 of the demo which now begins to implement [the command language](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language)  (which see for keys).  **Note:** the **W**ire command is not implemented yet!
+
 # Special Notes for L.PUT25
 
 `L.PUT25` is a technology preview.  You can do the usual stuff as in earlier versions of the placement test.  There is a pre-saved wiring list with a mix of SMD and through-hole parts; because why not?
