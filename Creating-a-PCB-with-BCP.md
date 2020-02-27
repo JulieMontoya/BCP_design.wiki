@@ -43,7 +43,10 @@ If you end up having to type the wiring list into an actual BBC computer, which 
 
 ## Creating Footprints ##
 
-The centre of the component package is by definition at (0,0) and terminals should be disposed as symmetrically as possible.  Co-ordinates are given in thou., and must be whole numbers.  Each pin also has an aperture code  (D-code)  for each side  (mounted and opposite), indicating its shape, and a drill size  (in tenths of a millimetre).  You can use up to 15 apertures in a design  (only 10, if you are using a _very old_ photoplotter).  
+The centre of the component package is by definition at (0,0) and terminals should be disposed as symmetrically as possible.
+
+### Pins ###
+Pin co-ordinates are given in thou., and must be whole numbers.  Each pin also has an aperture code  (D-code)  for each side  (mounted and opposite), indicating its shape, and a drill size  (in tenths of a millimetre).  You can use up to 15 apertures in a design  (only 10, if you are using a _very old_ photoplotter).  Rotated versions will be generated automatically where necessary.  (Or indeed, where _un_necessary .....  But all this is handled transparently anyway.  You don't need to know the actual D-code numbers, but they are D10-D19 and D30-D34, and D20-D29 and D35-D39 for the corresponding pads rotated 90 degrees.)
 
 Each pin record occupies 5 bytes and all the pins within a footprint must fit within a maximum of 256 bytes, so the maximum number of pins allowed in a footprint is 51.
 
@@ -53,12 +56,20 @@ Footprint names can be up to 7 characters, beginning with a letter.
 
 _Footprint description database_
 
+### The Silkscreen Outline ###
+
 The silkscreen outline is drawn with the following commands:
 
-* **M** Move -- moves cursor without drawing, and remembers the point.
-* **D** Draw -- draws a line from the current point to the given point.
-* **T** Triangle -- draws a triangle whose vertices are the last-but-one point visited, the current point and the given point.
-* **C** Close -- draws a line from the current point to the given point, and then on to the point remembered from the last **M**ove command.
+* **M** = Move -- moves cursor without drawing, and remembers the point.
+* **D** = Draw -- draws a line from the current point to the given point.
+* **T** = Triangle -- draws a triangle whose vertices are the last-but-one point visited, the current point and the given point.
+* **C** = Close -- draws a line from the current point to the given point, and then on to the point remembered from the last **M**ove command.
 
 As a special case, **M**ove followed immediately by **C**lose draws a hollow rectangle with the given opposite vertices, and the other pair automatically calculated.
+
+The resolution of the silkscreen outline is restricted to 2 thou.
+
+### The Boundary ###
+
+The boundary should encompass the entire component, including silkscreen outline and all pads.
 
