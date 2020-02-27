@@ -19,7 +19,7 @@ The V command moves the viewport.
 
 ## MOVE (M)
 
-The M command moves components about on screen.  It expects a component designator as its parameter.  That component can then be moved about on the screen using the following keys:
+The M command moves components about on screen.  It expects a component designator as its parameter.  That component  (represented on screen by its boundary rectangle, with a dot at the centre of pin one)  can then be moved about on the screen using the following keys:
 
 ### KEYS
 
@@ -41,7 +41,7 @@ _F : Forget -- abandon placing part and select another_
 
 ## RAT NEST (R)
 
-The **R** command draws "rat nest" lines showing which component pins are connected to each other.  These are drawn with an "inverting" action so they can be removed by drawing them again.  It does not take any modifiers, but it can take several different kinds of parameters as follows:
+The **R** command draws "rat nest" lines showing which component pins are connected to each other.  These are drawn with an "inverting" action so they can be removed simply by drawing them again.  It does not take any modifiers, but it can take several different kinds of parameters as follows:
 
 * **R {node no}** -- draws rat nest lines for a particular numbered circuit node  (refer to your scribbled-on wiring diagram ;) )
 * **R {component} {pin}** -- draws rat nest lines connected to a particular pin of a particular component.  
