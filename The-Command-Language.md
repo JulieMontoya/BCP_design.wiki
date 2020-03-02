@@ -52,7 +52,34 @@ _* **R {component} {pin} {pin} ...** -- draws rat nest lines connected to each g
 
 ## WIRE (W)
 
-_This will allow you to route connections.  W R2 1 begins routing from R2 pin 1.  W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2 already selected as destination._
+The W command allows you to route connections.  This works as though there were a piece of elastic from the starting point to the destination, which can be passed around pins to insert vertices.
+
+* **W {component} {pin}** e.g. W R2 1 begins routing from R2 pin 1.
+
+### KEYS
+
+**Z**, **X**, **:**, **/** : directions.
+
+**7**, **8**, **9**, **0** : Set grid spacing  (step)  5, 25, 50, 100 thou.
+
+**Space** : Display current route info and co-ordinates (in thou).
+
+**N** : Next destination:  tries to choose another pin connected to the same circuit node.
+
+**Return** : Add vertex
+
+**@** : Done:  Join to destination without adding a new vertex, and save route.
+
+
+_Please ignore_
+
+_W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2 already selected as destination._
+
+_1, 2, 3, 4 : Select track width_
+
+_5 : Route on topside_
+
+_6 : Route on underside_
 
 _F : Forget -- abandon wiring.  (Rat nest lines will remain on screen.  This is deliberate!)_
 
@@ -61,5 +88,3 @@ _N : Next pin connected to same circuit node_
 _T : Save this point to tee-off from in future_
 
 _R : Toggle "rat nest" lines for selected node_
-
-_@ : Join to destination without adding a new vertex, and save route_
