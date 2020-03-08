@@ -70,20 +70,19 @@ The W command allows you to route connections.  This works as though there were 
 
 **@** : Done:  Join to destination without adding a new vertex, and save route.
 
+**DELETE** : Backspace:  removes the last vertex added, and allows the "elastic" to snap back to the point before that.  _(If the most recent waypoint was a layer or width change, nothing moves, but the previous layer and width will be restored.)_
 
 _Please ignore_
 
 _W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2 already selected as destination._
 
-_1, 2, 3, 4 : Select track width_
+_1, 2, 3, 4 : Select track width.  (If the most recently-added waypoint was a layer or width change, this will be altered in situ without adding a new waypoint.)_
 
 _5 : Route on topside_
 
 _6 : Route on underside_
 
 _F : Forget -- abandon wiring.  (Rat nest lines will remain on screen.  This is deliberate!)_
-
-_N : Next pin connected to same circuit node_
 
 _T : Save this point to tee-off from in future_
 
