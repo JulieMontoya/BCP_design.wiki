@@ -73,3 +73,7 @@ The resolution of the silkscreen outline is restricted to 2 thou.
 
 The boundary should encompass the entire component, including silkscreen outline and all pads.
 
+## Creating the Design File ##
+
+The design file creator will ask for the amount of space to reserve for each section within the design  (footprint headers, pin definitions, silkscreen definitions, parts list, wiring list, route headers and waypoints).  If you select values that are too small, the program will `STOP` and display a message telling what went wrong; you can then just try again, reserving more space this time.
+
