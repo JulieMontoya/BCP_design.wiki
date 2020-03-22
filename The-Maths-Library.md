@@ -1,6 +1,8 @@
-A collection of mathematical routines called from elsewhere in the program.
+A collection of mathematical and fundamental display routines which are called from elsewhere in the program.
 
 Many of the routines take parameters in X and Y, or just a single parameter in X.  These indicate the offsets from `wkspace`, the bottom of the workspace  (=&A00 normally)  of operands.  However, the multiply and divide routines expect their parameters, and place their results, in fixed locations.
+
+## GENERAL MATHEMATICAL FUNCTIONS ##
 
 **mult16** -- 16-bit multiply.  Multiplies 16-bit multiplicand at `mulA` by 16-bit multiplier at `mulB`.  Places 32-bit product at `product`.  Preserves X on stack, does not touch Y.
 
@@ -20,6 +22,14 @@ Many of the routines take parameters in X and Y, or just a single parameter in X
 
 **sbc16** -- alternative entry point after the initial SEC.
 
+**add8_16** -- clear carry and add 8-bit to 16-bit.  The 8-bit addend is in A, the 16-bit augend in the address given by wkspace+X.
+
+**adc8_16** -- alternative entry point after the initial CLC.
+
+**sub8_16** -- set carry and subtract 8-bit from 16-bit.  The 8-bit subtrahend is in A, the 16-bit minuend in the address given by wkspace+X.  Note that due to the order of presentation, we have to take the twos complement "manually" and add.  If you remember the mantra "flip the bits and add one", we actually perform the flipping of the bits with `EOR &FF` and force a one to be added by _setting_ the carry flag before the addition.  If the carry flag is set after the low byte, this means no borrowing was required; otherwise, we need to decrease the high byte to account for the 256 borrowed.
+
+**sbc8_16** -- alternative entry point after the initial SEC.
+
 **twc16** -- replaces the 16-bit value at wkspace+X by its twos complement.  X is unaltered.
 
 **teq16** -- test for equality, the 16-bit numbers at wkspace+X and wkspace+Y.  Neither X nor Y is modified.  On return, Z=1 if the two values were equal, 0 if they were different.
@@ -27,6 +37,42 @@ Many of the routines take parameters in X and Y, or just a single parameter in X
 **cmp16** -- perform a signed comparison  (i.e., subtract but do not store the result)  between the 16-bit numbers at wkspace+X and wkspace+Y.  Neither X nor Y is modified.  On return, N=1 if the value at wkspace+X was smaller than the value at wkspace+Y, 0 if the value at wkspace+X was equal to or larger than the value at wkspace+Y.  Note that if the subtraction caused a false change of sign setting V, N is automatically corrected within the subroutine.
 
 All the main working variables are organised together in page &A.  Many operations take a "source" and "destination" address within this workspace in X and Y, or sometimes an address of a single argument.
+
+## CO-ORDINATE MANIPULATION ##
+
+**copy_coords** -- copies the X,Y co-ordinate pair pointed to by X in wkspace to the location pointed to by Y in wkspace.
+
+**set_scale** -- sets the multiplier to scaleM and the divisor to scaleD, and sets scalemode to indicate that co-ordinate scaling is in operation.
+
+**set_div5** -- sets the divisor to 5, and sets scalemode to indicate that divide-by-5 is active.
+
+**forget_scale** -- sets scalemode to indicate that the multiplier and divisor values are not correct either for co-ordinate scaling or for division by 5.
+
+**div_coords** -- sets the divisor to 5, divides the X,Y co-ordinate pair pointed to by X in wkspace by 5 and stores the results in the location pointed to by Y in wkspace.
+
+## PACKED CO-ORDINATE HANDING ##
+
+The locations pcb and pcb+1 contain the base address of a list of packed co-ordinates, which are accessed using `LDA (pcb),Y`; and are unpacked to standard addresses pinX and pinY. 
+
+**unpack_KXY** -- unpacks a K,X,Y plot mode and co-ordinate pair from (pcb),Y to pinX and pinY, and places the plot mode K in A.
+
+**unpack_KXY0** -- alternative entry point which clears Y first.
+
+**unpack_XY** -- unpacks an X,Y co-ordinate pair from (pcb),Y to pinX and pinY.
+
+**unpack_XY0** -- alternative entry point which clears Y first.
+
+## TABLES ##
+
+The maths library contains some tables as follows:
+
+**cosines** -- a table of cosines for x=0 to x=2*pi, in steps of pi/8.  (17 entries including x=2*pi), as signed values from -127 to +127.  Used for drawing circles  (well, hexadecagons ;) )
+
+**sines** --  a table of sines for x=0 to x=2*pi, in steps of pi/8.  (17 entries including x=2*pi), as signed values from -127 to +127.
+
+**bitsLH** -- a table with single-bit values in ascending order 1, 2, 4 .....
+
+**bitsHL** -- a table with single-bit values in descending order 128, 64, 32 .....
 
 ## PROGRAM OUTPUT
 
@@ -46,25 +92,6 @@ The important maths is: 25802 * 254  (hundredths)  DIV 65536 = 100  (thousandths
 
 # AIDE MEMOIRE PLEASE IGNORE
 ```
-\  ADD 8-BIT QUANTITY IN A TO 16-BIT
-\  QUANTITY AT wkspace,X
-.add8_16
-.adc8_16
-\  SUBTRACT 16-BIT QUANTITY IN A FROM
-\  16-BIT QUANTITY AT wkspace,X
-.sub8_16
-.sbc8_16
-\  COPY CO-ORDINATES
-.copy_coords
-.copy_word
-\  SET SCALE FACTOR
-.set_scale
-\  SET DIVISOR TO 5
-.set_div5
-\  FORGET SCALE FACTOR
-.forget_scale
-\  DIVIDE CO-ORDINATES
-.div_coords
 \  TEST PART[X] IN VIEWPORT
 .test_pivp
 \  TEST POINT[X] IN BOX[Y]
