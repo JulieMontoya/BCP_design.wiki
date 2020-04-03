@@ -50,6 +50,14 @@ All the main working variables are organised together in page &A.  Many operatio
 
 **div_coords** -- sets the divisor to 5, divides the X,Y co-ordinate pair pointed to by X in wkspace by 5 and stores the results in the location pointed to by Y in wkspace.
 
+**test_pivp** -- tests whether the current part  (whose boundary is given by bdyL, bdyB, bdyR and bdyT)  falls within the viewport  (vptL, vptB, vptR and vptT).  This calls the following routine twice in succession; first to test whether the bottom left corner is within the viewport, and again to test whether the top right corner is within the viewport.
+
+**test_pt** -- tests whether a point  (whose co-ordinates are pointed to by X in wkspace)  falls within a box  (whose co-ordinates, as an L,B,R,T quadruplet, are pointed to by Y in wkspace.  This may be used variously to test whether a point is within the boundary of a component, or within the viewport, for example.  **N.B.  All co-ordinates are assumed to be in the same system!**
+
+We first test if X  (that is to say, the co-ordinate at `wkspace,X`, not the processor register itself)  is less than L  (at `wkspace,Y`), then if R  (at `wkspace+4,Y`)  is less than X  (i.e., X is greater than R); then if Y is less than B, and lastly if Y is greater than T.  Each time we shift a "1" leftwards into a byte in zero page if the co-ordinate is outside the range.  We can AND this with &F and if the point was in the box, Z will be set.
+
+On exit, X will have been increased by 4  (so possibly pointing to the next co-ordinate to test)  and Y will be unchanged overall  (so still pointing to the same box)  after being increased twice while testing the Y co-ordinates, then decreased twice to restore it.
+
 ## PACKED CO-ORDINATE HANDING ##
 
 The locations pcb and pcb+1 contain the base address of a list of packed co-ordinates, which are accessed using `LDA (pcb),Y`; and are unpacked to standard addresses pinX and pinY. 
@@ -62,13 +70,37 @@ The locations pcb and pcb+1 contain the base address of a list of packed co-ordi
 
 **unpack_XY0** -- alternative entry point which clears Y first.
 
+## DISPLAY AND PLOTTING ROUTINES ##
+
+**do_plot_XA** -- plots the point whose co-ordinates are pointed to in wkspace by X, using A for the plot mode.
+
+**do_plot_X** -- plots the point whose co-ordinates are pointed to in wkspace by X, in the plot mode given in `plotmode`.
+
+**begin_plot** -- clears X and sends VDU25 to begin a `PLOT` instruction, followed by the byte in `plotmode` to specify the plot mode.  The MOS will interpret the next four bytes sent to the VDU as the low and high bytes of the X co-ordinate and the low and high bytes of the Y co-ordinate respectively.
+
+**begin_plot0** -- alternative entry point which bypasses the `LDX #0` and so preserves the contents of X.
+
+**begin_plotA** -- Initiates a PLOT instruction using A for the plot mode, by sending VDU25 followed by the previous contents of the accumulator.
+
+**disp_dec_X** -- as below, but displays the number pointed to in wkspace by X.
+
+**disp_decnum** -- displays a 16-bit signed number at `decnum` (low byte) and `decnum+1` (high byte), in decimal notation.
+
+**os** -- displays the character whose ASCII code is in A, then displays a space.
+
+**s** -- displays a space.
+
+**b** -- sounds a beep.
+
+**spcX** -- displays the number of spaces in the X register.
+
 ## TABLES ##
 
 The maths library contains some tables as follows:
 
-**cosines** -- a table of cosines for x=0 to x=2*pi, in steps of pi/8.  (17 entries including x=2*pi), as signed values from -127 to +127.  Used for drawing circles  (well, hexadecagons ;) )
+**cosines** -- a table of cosines for x = 0 to x = 2 * pi, in steps of pi / 8.  (17 entries including x = 2 * pi; actually, there are an extra four "unofficial" entries, due to some weird quirk of mathematics ;) ), as signed values from -127 to +127.  Used for drawing circles  (well, hexadecagons ;) )
 
-**sines** --  a table of sines for x=0 to x=2*pi, in steps of pi/8.  (17 entries including x=2*pi), as signed values from -127 to +127.
+**sines** --  a table of sines for x=0 to x=2 * pi, in steps of pi/8.  (17 entries including x=2 * pi), as signed values from -127 to +127.
 
 **bitsLH** -- a table with single-bit values in ascending order 1, 2, 4 .....
 
@@ -92,14 +124,6 @@ The important maths is: 25802 * 254  (hundredths)  DIV 65536 = 100  (thousandths
 
 # AIDE MEMOIRE PLEASE IGNORE
 ```
-\  TEST PART[X] IN VIEWPORT
-.test_pivp
-\  TEST POINT[X] IN BOX[Y]
-.test_pt
-\  DISPLAY A DECIMAL NUMBER AT [X]
-.disp_dec_X
-\ DISPLAY A DECIMAL NUMBER AT decnum
-.disp_decnum
 \ TRIG TABLES
 .cosines EQUD&3059757F
 .sines EQUD&8BA7D000
