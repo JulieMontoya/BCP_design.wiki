@@ -6,6 +6,10 @@ This contains the build files up to version 23 of the new "playable demo".
 
 This contains the new version of the design application code and build files, and version 27 of the demo which now begins to implement [the command language](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language)  (which see for keys).  **Note:** the **W**ire command is not implemented yet!
 
+## bcpdemo7.ssd ##
+
+This contains build files for the latest versions of the maths, graphics, database and design application code and version 38 of the demo  (which now has wiring mostly implemented and allows backspacing, but not yet specifying a destination along with the origin in the command).
+
 # The Full Build Process  (for masochists)
 
 _Note: Do all this in  one session.  This is assuming a Model B.  You may wish to relocate the code for use on a Master 128 or 6502 second processor._
@@ -14,9 +18,9 @@ _Note: Do all this in  one session.  This is assuming a Model B.  You may wish t
 
 First build the maths library.  The version presented is for a Model B.  It should run fine as-is on a Master, but you may wish to change S% so as to fit at the very top end of RAM.
 
-The file `L.MTH03SC` is the `*SPOOL`ed listing of the BASIC source code for the maths library.  Get it onto a disc image somehow  (see my project [DFSBuster](https://github.com/JulieMontoya/DFSBuster) if you have nothing better ;))  Enter `NEW` to clear any program, `*EXEC` the source listing and `SAVE` the resulting BASIC program to disc.
+The file `L.MTH04SC` is the `*SPOOL`ed listing of the BASIC source code for the maths library.  Get it onto a disc image somehow  (see my project [DFSBuster](https://github.com/JulieMontoya/DFSBuster) if you have nothing better ;))  Enter `NEW` to clear any program, `*EXEC` the source listing and `SAVE` the resulting BASIC program to disc.
 
-When you `RUN` the program, the code will be assembled  (press SHIFT to scroll the screen).  When the assembler finishes, the program will `END`.  Two `*SAVE` commands will be displayed on screen, to save the machine code and the program workspace respectively.  Note they are just there for show, and not actually executed!  You should use the cursor to copy these commands.  Now `PROCev` -- this will cause a file `L.M3VARS` to be generated.  This is needed to "seed" the next program: it consists mainly of a series of variable definitions for the entry points for these subroutines we have just defined, plus some additional setup code.
+When you `RUN` the program, the code will be assembled  (press SHIFT to scroll the screen).  When the assembler finishes, the program will `END`.  Two `*SAVE` commands will be displayed on screen, to save the machine code and the program workspace respectively.  Note they are just there for show, and not actually executed!  You should use the cursor to copy these commands.  Now `PROCev` -- this will cause a file `L.M4VARS` to be generated.  This is needed to "seed" the next program: it consists mainly of a series of variable definitions for the entry points for these subroutines we have just defined, plus some additional setup code.
 
 ## The Graphics Library
 
@@ -24,12 +28,11 @@ Build the graphics library -- which calls the maths library -- as follows:
 
 ```
 NEW
-*EXEC L.GFX44SC
-*EXEC L.M3VARS
-SAVE"GFX44SC"
+*EXEC L.GFX45SC
+*EXEC L.M4VARS
+SAVE"GFX45SC"
 RUN
-*| when program stops, copy the *SAVE command from screen
-GOTO ERL+10
+PROCev
 ```
 
 We read in the source file, import the variables from the maths library, save the composite file, assemble the code, save the code, and then generate another variable dump.
@@ -38,28 +41,30 @@ We read in the source file, import the variables from the maths library, save th
 
 ```
 NEW
-*EXEC L.DBM53SC
-*EXEC L.M3VARS
-*EXEC L.G44VARS
-SAVE"DBM53SC"
+*EXEC L.DBM54SC
+*EXEC L.M4VARS
+*EXEC L.G45VARS
+SAVE"DBM54SC"
 RUN
 *| copy the *SAVE command from screen
-PROCepv
 PROCemv
+RUN
+*| needed to re-initialise variables
+GOTO ERL+10
 
 ```
 
-This generates a "program variables" dump `L.D53VARS` which is used to seed the design application, and a "minimal variables" dump `L.MV53` suitable for the demonstration program  (which nowadays is being used as the main test suite).
+This generates a "minimal variables" dump `L.MV54` suitable for the demonstration program  (which nowadays is being used as the main test suite)  and a "program variables" dump `L.D54VARS` which is used to seed the design application.
 
 ## The design application
 
 ```
 NEW
-*EXEC L.DES04SC
-*EXEC L.M3VARS
-*EXEC L.G44VARS
+*EXEC L.DES14SC
+*EXEC L.M4VARS
+*EXEC L.G45VARS
 *EXEC L.D54VARS
-SAVE "DES04SC"
+SAVE "DES14SC"
 RUN
 PROCev
 *| copy the `*SAVE` command to save the code
@@ -69,9 +74,9 @@ PROCev
 
 ```
 NEW
-*EXEC L.DT28
+*EXEC L.DT38
 *EXEC L.MV54
-SAVE"DT28"
+SAVE"DT38"
 RUN
 ```
 
