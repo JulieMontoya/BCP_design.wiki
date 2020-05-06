@@ -1,6 +1,6 @@
 A collection of mathematical and fundamental display routines which are called from elsewhere in the program.
 
-Many of the routines take parameters in X and Y, or just a single parameter in X.  These indicate the offsets from `wkspace`, the bottom of the workspace  (=&A00 normally)  of operands.  However, the multiply and divide routines expect their parameters, and place their results, in fixed locations.
+Many of the routines take parameters in X and Y, or just a single parameter in X.  These indicate the offsets from `wkspace`, the bottom of the workspace  (=&A00 normally)  of operands.  Some routines take a zero-page address in X and an offset from `wkspace` in Y.  The multiply and divide routines expect their parameters, and place their results, in fixed locations.
 
 ## GENERAL MATHEMATICAL FUNCTIONS ##
 
@@ -58,6 +58,12 @@ We first test if X  (that is to say, the co-ordinate at `wkspace,X`, not the pro
 
 On exit, X will have been increased by 4  (so possibly pointing to the next co-ordinate to test)  and Y will be unchanged overall  (so still pointing to the same box)  after being increased twice while testing the Y co-ordinates, then decreased twice to restore it.
 
+**mult_coords** -- Multiplies the X,Y co-ordinate pair pointed to by Y in wkspace by 5, overwriting with the products.  On exit, Y will have been increased by 4.
+
+**mult5** -- multiplies the 16-bit value pointed to by Y in wkspace by 5.  On exit, Y will have been increased by 2.  This does not use the multiply routine  (and therefore, does not affect scaling),  but instead takes advantage of there being only two ones in the binary representation of five.
+
+**asl7071** -- doubles the 16-bit value in &70 and &71  (literally performs `ASL &70` followed by `ROL &71`).
+
 ## PACKED CO-ORDINATE HANDING ##
 
 The locations pcb and pcb+1 contain the base address of a list of packed co-ordinates, which are accessed using `LDA (pcb),Y`; and are unpacked to standard addresses pinX and pinY. 
@@ -82,9 +88,13 @@ The locations pcb and pcb+1 contain the base address of a list of packed co-ordi
 
 **begin_plotA** -- Initiates a PLOT instruction using A for the plot mode, by sending VDU25 followed by the previous contents of the accumulator.
 
-**disp_dec_X** -- as below, but displays the number pointed to in wkspace by X.
+**dispA** -- displays an 8-bit unsigned number in A, in decimal notation.
 
-**disp_decnum** -- displays a 16-bit signed number at `decnum` (low byte) and `decnum+1` (high byte), in decimal notation.
+**disp_dec_X** -- as below, but displays the number pointed to in wkspace by X.  It does this by first copying the number to `decnum` as it will get spoiled if negative.
+
+**disp_decnum** -- displays a 16-bit signed number at `decnum` (low byte) and `decnum+1` (high byte), in decimal notation.  Note that if the number is negative, it will be overwritten with its twos complement.
+
+**decode_decnum** -- decodes a 16-bit number (assumed positive) pointed to in wkspace by X, and stores the ASCII codes for the digits of its decimal representation, units-first, at `plotbuf`.  On return, Y contains the offset from `plotbuf` of the most significant digit.
 
 **os** -- displays the character whose ASCII code is in A, then displays a space.
 
@@ -93,6 +103,20 @@ The locations pcb and pcb+1 contain the base address of a list of packed co-ordi
 **b** -- sounds a beep.
 
 **spcX** -- displays the number of spaces in the X register.
+
+## ZERO-PAGE POINTERS ##
+
+Zero-page pointers are used heavily in BCP.  These routines allow them to be initialised and an offset added.  Note that here, X is used for the zero-page address and Y indicates an offset from `wkspace`; this is because the short `zp,Y` addressing mode is not available for all instructions.
+
+**seed_zpp** -- seed a zero-page pointer pair at the address given in X, with the number pointed to in `wkspace` by Y.
+
+**add_zpp** -- add the 16-bit value at `wkspace+Y` to the zero-page pointer pair at X and save the total there in zero-page.  On exit, both X and Y will have been increased by 2.
+
+**adc_zpp** -- alternative entry point after the initial CLC.
+
+**addfp_zpp** -- add the 16-bit value at `(fpb),Y` to the zero-page pointer pair at X and save the total there in zero-page.  On exit, both X and Y will have been increased by 2.
+
+**adcfp_zpp** -- alternative entry point after the initial CLC.
 
 ## TABLES ##
 
@@ -124,6 +148,30 @@ The important maths is: 25802 * 254  (hundredths)  DIV 65536 = 100  (thousandths
 
 # AIDE MEMOIRE PLEASE IGNORE
 ```
+
+ 5490\ DECODE decnum TO plotbuf
+ 5500.decode_decnum
+ 5580.dec_dn1
+ 5730.dec_dn2
+ 5760\  SEED ZERO-PAGE POINTERS
+ 5770.seed_zpp
+ 5830\  ADD wkspace,Y to 0,X
+ 5840.add_zpp
+ 5860.adc_zpp
+ 5880.adc_zpp1
+ 5900.adc_zpp2
+ 5960\  LIKEWISE FROM (fpb),Y
+ 5970.addfp_zpp
+ 5990.adcfp_zpp
+ 6010.adcfp_zpp1
+ 6040\
+ 6050\  MULTIPLY CO-ORDS BY 5
+ 6060\
+ 6070.mult_coords
+ 6090.mult5
+ 6200.asl7071
+
+
 \ TRIG TABLES
 .cosines EQUD&3059757F
 .sines EQUD&8BA7D000
