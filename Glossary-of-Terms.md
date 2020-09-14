@@ -22,6 +22,7 @@
 
 **Via** A connection from one side of a double sided board to the other, consisting of a plated-through hole with a pad on each side.  The design specifies a pad size associated with each line thickness, and a drill will be automatically selected to suit the _smaller_ of the two pads if the width is different on each side.  
 
+**Viewport** The viewport is an imaginary window which can be moved about over the design.
 
 Gerber and Postscript output files can be compared to a fairground-organ book and a MIDI file of the same song:  all the same notes, instrument sounds and timings are there, but represented in a different form; either palpably as slots in cardboard, or invisibly as zeros and ones in a computer's memory.  (And some organs have more pipes so are capable of generating more notes, than others.)  BCP's design file can be thought of as the full concert score for all the instruments in the orchestra:  all the information required to produce any individual player's piece  (corresponding to one of the output files),  in yet another different form  (sheet music; or a representation that BCP finds easiest to work with).
 
