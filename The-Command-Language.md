@@ -8,7 +8,7 @@ _D {component} e.g. D R1 will draw just that component._
 
 ## VIEWPORT (V)
 
-The V command moves the viewport.
+The V command moves the viewport over the design, allowing a portion to be worked on.  The viewport is 1280 logical pixels wide, or 320 physical pixels.  
 
 * **VL** Viewport Left.  If a number is given, that will be treated as the distance to move, in thou; if no parameter is given, the viewport will be moved by half its width.
 * **VR** Viewport Right.  Likewise.
@@ -60,6 +60,10 @@ The W command allows you to route connections.  This works as though there were 
 
 **Z**, **X**, **:**, **/** : directions.
 
+**5** : Route on top side of board.
+
+**6** : Route on underside of board.
+
 **7**, **8**, **9**, **0** : Set grid spacing  (step)  5, 25, 50, 100 thou.
 
 **Space** : Display current route info and co-ordinates (in thou).
@@ -74,13 +78,17 @@ The W command allows you to route connections.  This works as though there were 
 
 _Please ignore_
 
-_W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2 already selected as destination._
+_W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  (If the pin given is not connected to the wanted circuit node, BCP will search forwards through the wiring list for the next connected pin.)  W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2, or the next connected pin in the wiring list, already selected as destination._
+
+_WN : Wire Next.  Begins routing from the next pin on the current part  (or pin 1 of the next part, if that was the last pin.)_
+
+_WT : Wire from T-junction.  Begins routing from the saved T-junction point._
 
 _1, 2, 3, 4 : Select track width.  (If the most recently-added waypoint was a layer or width change, this will be altered in situ without adding a new waypoint.)_
 
-_5 : Route on topside_
+_B : Beginning -- jump to the selected starting pin._
 
-_6 : Route on underside_
+_E: End -- jump to the selected destination pin.  (B and E may be useful if you define one of the function keys to perform a series of steps, to create multiple parallel routes.)_
 
 _F : Forget -- abandon wiring.  (Rat nest lines will remain on screen.  This is deliberate!)_
 
