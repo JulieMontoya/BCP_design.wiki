@@ -60,9 +60,11 @@ The W command allows you to route connections.  This works as though there were 
 
 **Z**, **X**, **:**, **/** : directions.
 
+**1**, **2**, **3**, **4** : Select track width.
+
 **5** : Route on top side of board.
 
-**6** : Route on underside of board.
+**6** : Route on underside of board.  (A change of layer and/or width can be accommodated in a single waypoint; so for all the above mentioned operations, if the most recently-added waypoint was a layer or width change, this will be altered in situ _without_ adding a new waypoint.)
 
 **7**, **8**, **9**, **0** : Set grid spacing  (step)  5, 25, 50, 100 thou.
 
@@ -84,8 +86,6 @@ _WN : Wire Next.  Begins routing from the next pin on the current part  (or pin 
 
 _WT : Wire from T-junction.  Begins routing from the saved T-junction point._
 
-_1, 2, 3, 4 : Select track width.  (If the most recently-added waypoint was a layer or width change, this will be altered in situ without adding a new waypoint.)_
-
 _B : Beginning -- jump to the selected starting pin._
 
 _E: End -- jump to the selected destination pin.  (B and E may be useful if you define one of the function keys to perform a series of steps, to create multiple parallel routes.)_
@@ -95,3 +95,11 @@ _F : Forget -- abandon wiring.  (Rat nest lines will remain on screen.  This is 
 _T : Save this point to tee-off from in future_
 
 _R : Toggle "rat nest" lines for selected node_
+
+## SAVE (S) ##
+
+The **S** command takes no modifiers, just a single parameter: a filename, such as `:1.D.AMP1A`.  This saves the current design database.
+
+## LOAD (L) ##
+
+The **L** command takes no modifiers, just a single parameter: a filename, such as `:1.D.AMP1A`.  This loads a design database from disk.
