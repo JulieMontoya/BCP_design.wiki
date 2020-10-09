@@ -1,5 +1,7 @@
 Commands consist of a letter, a series of optional modifiers, and optional parameters delimited by spaces.
 
+If a file operation goes wrong, or a command cannot be made sense of, the program will exit to BASIC with an error.
+
 ## DRAW (D)
 
 The D command takes no modifiers and no parameters.  It simply draws all components that are visible within the viewport.
@@ -103,3 +105,11 @@ The **S** command takes no modifiers, just a single parameter: a filename, such 
 ## LOAD (L) ##
 
 The **L** command takes no modifiers, just a single parameter: a filename, such as `:1.D.AMP1A`.  This loads a design database from disk.
+
+_Please ignore_
+
+_OL : Layers_
+
+_OL [YN]+ : Select layers to be displayed.  Layer 0 is the underside silkscreen, 1 is the topside silkscreen, 2 is the underside copper and 3 is the topside copper.  For a single-sided board, you can use OL NYYN_
+
+_Layers are numbered as follows: 3 = topside copper, 2 = underside copper, 1 = topside silkscreen, 0 = underside silkscreen.  The parameter is a binary number with each bit corresponding to a layer: the units layer 0, the twos layer 1, the fours layer 2 and the eights layer 3._
