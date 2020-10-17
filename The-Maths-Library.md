@@ -4,11 +4,31 @@ Many of the routines take parameters in X and Y, or just a single parameter in X
 
 ## GENERAL MATHEMATICAL FUNCTIONS ##
 
+The multiplication and division routines have been rewritten in a faster form.
+
+**mult16** -- 16-bit unsigned multiply.  Multiplies the 16-bit multiplicand in &74, &75  (which will not be altered)  by the 16-bit multiplier in &70, &71 and leaves the 32-bit product in &70-&73.
+
+**mult16_signed** -- Signed version.  First "positivify" the multiplier and the multiplicand by examining their sign bits and if negative, twos-couplementing.  We EOR together the original sign bits by EORing the original high bytes and if the high bit of the result is 1, we know that the product should be negative.  We perform an ASL on the accumulator to shift this sign bit from the high bit of the accumulator into the carry before we begin the multiplication.  This bit gets shifted into the multiplier when we shift out its units bit, will work its way through the multiplier as the product replaces it, and eventually fall out of the end back into the carry when the units bit of the product is shifted into place.  After the multiplication, if the carry is set then we need to twos-complement all 32 bits of the product.
+
+**mult16_preload** -- Multiplies as above, but adds a "preload" given in &72, &73 to the product.  (This actually happens anyway, as a useful side-effect of the multiplication process.  This entry point just skips over code to zero out the preload when not required.)  This is useful when a record size needs to be multiplied by a table index and added to a base address.
+
+**mult_AX** -- Multiplies the 8-bit value in A, with sign extension, by the 8-bit value in X.  Returns the low byte in A and the high byte in X.
+
+**set_multiplicand**, **set_divisor** -- stores A in the low byte of the multiplicand / divisor  (they share the same memory location, so this subroutine is known by two labels),  and zero in the high byte.
+
+**divide** -- Divides a 32-bit unsigned dividend in &70-&73 by a 16-bit unsigned divisor in &74, &75, leaving the quotient in &70, &71 and the remainder in &72, &73.
+
+
+
+---
+
 **mult16** -- 16-bit multiply.  Multiplies 16-bit multiplicand at `mulA` by 16-bit multiplier at `mulB`.  Places 32-bit product at `product`.  Preserves X on stack, does not touch Y.
 
 **mult_div_16** -- This subroutine, which performs a 16-bit multiply then divides the product by the contents of `divr`, essentially forms the heart of the scale-to-screen routine.  The multiplier is ordinarily kept in `mulB` and the divisor in `divr`; this state is indicated by bit 6 of scale_mode being set.  If we have interfered with either mulB or divr, we can simply clear this flag to force scale_to_screen to restore the scale factors; otherwise we can save a few clock cycles each time around. 
 
 **mult8** -- This is a quick 8-bit multiply routine which multiplies the 8-bit multiplicand in `mulA` by an 8-bit multiplier in `mul8B`, and returns a 16-bit product in `product`.  
+
+---
 
 **csign** -- This extends the sign from C.  It returns A=&FF if C=1, A=0 if C=0.
 
