@@ -26,7 +26,7 @@ N = X2 - X1           (iv)
 P = M * X1 + N * Y1   (v)
 ```
 
-_During development, test that P also = M * X2 + N * Y2; if this is not the case, then we must have gone wrong in our maths._
+_During development, test that P also = M * X2 + N * Y2; if this is not the case, then we must have gone wrong in our maths.  Use an acute-angled triangle so as to ensure we have both positive and negative slopes.  This will give a quick litmus test that we are handling signed quantities correctly._
 
 And then, given one co-ordinate (X or Y) of any point on the line, we can calculate the other co-ordinate.  So all we need do is something like the following pseudocode:
 
@@ -49,4 +49,42 @@ There is a possible complication if AB or BC is vertical.  In this case, the lin
 
 This works well if the triangle is taller than it is broad; the lines that fill its interior will be long and few in number.  If the triangle's proportions are the other way, then we can do something similar with A, B and C ordered vertically and drawing horizontal lines to form the shading.
 
-
+Since we have to perform comparisons on both the X and Y co-ordinates to get the extreme points and therefore the height and width, we might as well proceed according to the following pseudocode:
+```
+copy A, B and C to workspace
+copy A, B, C again as D, E, F
+sort A, B, C into order on X co-ordinates
+sort D, E, F into order on Y co-ordinates
+calculate height = Yf - Yd
+calculate width = Xc - Xa
+if width < height
+    overwrite D with differences Mac, Nac, E with Mab, Nab, F with Mbc, Nbc
+    evaluate cross-sums Pac, Pab and Pbc
+    X = Xa + Xs
+    .xloop
+        calculate Y1 on AC
+        if X < Xb
+            calculate Y2 on AB
+        else
+            calculate Y2 on BC
+        tell photoplotter move X, Y1
+        tell photoplotter draw X, Y2, D70
+        X = X + Xs
+    back to xloop if X < Xc
+else
+    overwrite A with differences Mdf, Ndf, E with Mde, Nde, F with Mef, Nef
+    evaluate cross-sums Pdf, Pde and Pdf
+    Y = Yd + Ys
+    .yloop
+        calculate X1 on DF
+        if Y < Ye
+            calculate X2 on DE
+        else
+            calculate X2 on EF
+        tell photoplotter move X1, Y
+        tell photoplotter draw X2, Y, D70
+        Y = Y + Ys
+    back to yloop if Y < Yf
+done
+```
+The reason for this is, we do not need the points sorted into both possible orders; so we overwrite the set we are not using with the differences for the equations of the lines in the set we are using.  The calculation routines can have the addresses of the cross-sums, differences and (when evaluating the cross-sums) a point on the line passed in registers.  (The known co-ordinate can be loaded into the multiplier before calling the subroutine to find the other co-ordinate, which will remain in the quotient.)
