@@ -1,3 +1,11 @@
+## BeebAsm Build ##
+
+Main development takes place on this version, which uses the excellent BeebAsm.
+
+## BBC Native Build ##
+
+This is a secondary target, which will be generated from time to time to ensure the target-side build process is still viable.  _Otherwise, BCP is no BBC application, just a PC application with a runtime dependency on a BBC emulator._
+
 ## bcpdemo2.ssd ##
 
 This contains the build files up to version 23 of the new "playable demo".
