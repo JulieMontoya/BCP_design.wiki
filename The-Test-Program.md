@@ -1,3 +1,19 @@
+## WHAT IT CAN DO SO FAR ##
+
+Implements most of [the command language](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language).  Doesn't yet implement the **O**PTIONS command.  Saves routes to memory; but the only way actually to draw them on screen, so far, is to exit to BASIC and `CALL` the subroutines directly.  **L**OAD and **S**AVE now work; but note that loading old version saved databases directly will cause problems, as this version includes some workspace pointer values after the parts list in the saved file.  See how `DT43G` initialises workspace variables when loading `D.JSI0`.  (In fact, just change the filename in the program.)
+
+## NOTES ##
+
+Set the contents of `padmode` as follows:
+128 - to draw pads as outlines
++ 64 - only to draw pads on the top if different from underside
++ 32 - to draw tracks as outlines
++ 16 - to omit designators
+ 
+
+
+# THE OLD TEST PROGRAM #
+
 ## WHAT IT CAN DO SO FAR
 
 This is just a test of component placement.
