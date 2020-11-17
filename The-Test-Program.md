@@ -1,15 +1,20 @@
 ## WHAT IT CAN DO SO FAR ##
 
-Implements most of [the command language](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language).  Doesn't yet implement the **O**PTIONS command.  Saves routes to memory; but the only way actually to draw them on screen, so far, is to exit to BASIC and `CALL` the subroutines directly.  **L**OAD and **S**AVE now work; but note that loading old version saved databases directly will cause problems, as this version includes some workspace pointer values after the parts list in the saved file.  See how `DT43G` initialises workspace variables when loading `D.JSI0`.  (In fact, just change the filename in the program.)
+Implements most of [the command language](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language).  Doesn't yet implement the **O**PTIONS command.  Saves routes to memory; but the only way actually to draw them on screen, so far, is to exit to BASIC and `CALL` the subroutines directly.  **L**OAD and **S**AVE now work; but note that loading old version saved databases directly will cause problems, as this version includes some workspace pointer values after the parts list in the saved file, and old saved files will not have the necessary values.  See how `DT43G` initialises workspace variables when loading `D.JSI0`.  (In fact, just change the filename in the program .....)
 
 ## NOTES ##
 
-Set the contents of `padmode` as follows:
-128 - to draw pads as outlines
-+ 64 - only to draw pads on the top if different from underside
-+ 32 - to draw tracks as outlines
-+ 16 - to omit designators
+In the absence of a proper **O**PTIONS command;
+
+Set the contents of `?padmode` by adding together the following values:
++ 128 - draw pads as outlines
++ 64 - only draw pads on the top if different from underside
++ 32 - draw tracks as outlines
++ 16 - omit designators
  
+Set `PROCpoke(scaleM,M%)` and `PROCpoke(scaleD,D%)` to set the scale multiplier to M% and divisor to D% respectively; D% thou in real life will be equivalent to M%  (logical)  pixels on screen.  (Default is multiply by 4, divide by 5, so 1 thou = 1 physical pixel (MODE 4).)
+
+
 
 
 # THE OLD TEST PROGRAM #
