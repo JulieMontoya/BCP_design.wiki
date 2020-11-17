@@ -58,8 +58,7 @@ sort D, E, F into order on Y co-ordinates
 calculate height = Yf - Yd
 calculate width = Xc - Xa
 if width < height
-    overwrite D with differences Mac, Nac, E with Mab, Nab, F with Mbc, Nbc
-    evaluate cross-sums Pac, Pab and Pbc
+    evaluate cross-sums and differences
     X = Xa + Xs
     .xloop
         calculate Y1 on AC
@@ -72,19 +71,21 @@ if width < height
         X = X + Xs
     back to xloop if X < Xc
 else
-    overwrite A with differences Mdf, Ndf, E with Mde, Nde, F with Mef, Nef
-    evaluate cross-sums Pdf, Pde and Pdf
-    Y = Yd + Ys
+    overwrite A,B,C with D,E,F
+    evaluate cross-sums and differences
+    Y = Ya + Ys
     .yloop
-        calculate X1 on DF
-        if Y < Ye
-            calculate X2 on DE
+        calculate X1 on AC
+        if Y < Yb
+            calculate X2 on AB
         else
-            calculate X2 on EF
+            calculate X2 on BC
         tell photoplotter move X1, Y
         tell photoplotter draw X2, Y, D70
         Y = Y + Ys
     back to yloop if Y < Yf
 done
 ```
-The reason for this is, we do not need the points sorted into both possible orders; so we overwrite the set we are not using with the differences for the equations of the lines in the set we are using.  The calculation routines can have the addresses of the cross-sums, differences and (when evaluating the cross-sums) a point on the line passed in registers.  (The known co-ordinate can be loaded into the multiplier before calling the subroutine to find the other co-ordinate, which will remain in the quotient.)
+The reason for this is, we need to find the greatest Y difference and the greatest X difference in order to work out whether we are dealing with a "tall" triangle or a "wide" one; so we might as well make two copies of the points, sort one copy according to X, sort the other copy according to Y, and then we know where in workspace the smallest and largest X co-ordinates are and where the smallest and largest Y co-ordinates are.  If we find the height greater than the width, we just use the points sorted by X as our working copies.  If we find the width greater than the height, we overwrite the working copies of the points with the co-ordinates sorted on Y.
+
+The calculation routines can have the addresses of the cross-sums, differences and (when evaluating the cross-sums) a point on the line passed in registers.  (The known co-ordinate can be loaded into the multiplier before calling the subroutine to find the other co-ordinate, which will remain in the quotient.)
