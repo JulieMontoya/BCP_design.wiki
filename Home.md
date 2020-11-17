@@ -14,6 +14,12 @@ This contains the new version of the design application code and build files, an
 
 Latest preview (2020-10-08).
 
+#BBC Native Build Disc Images#
+
+## bcp_beeb_build3.ssd ##
+
+Proof-of-concept target-side build edition.  (2020-11-17)
+
 # Special Notes for L.PUT25
 
 `L.PUT25` is a technology preview.  You can do the usual stuff as in earlier versions of the placement test.  There is a pre-saved wiring list with a mix of SMD and through-hole parts; because why not?
