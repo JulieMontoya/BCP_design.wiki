@@ -30,7 +30,7 @@ You can edit `FINALE` to `*DELETE` the individual machine code files before savi
 
 ## HOW IT WORKS: `DBM75SC` ANNOTATED
 
-An abridged version of `DBM57SC` is shown below, with annotations.
+An abridged version of `DBM57SC` is shown below, with annotations.  The same general principles apply to each stage, with the exceptions noted above.
 ```
    10MODE7:HIMEM=&7300
    20*K.8*EXEC L.VARS|MG.100|M
@@ -43,6 +43,9 @@ Inject `f8` into the keyboard buffer.
 ```
    40END
   100S%=&4B70:V%=57
+```
+The starting address and version number of the code.  It doesn't increase as crazily fast anymore as it used to :) The workspace and maths codes were abstracted out late and did not change much, which is why they have such low version numbers.
+```
   110O$="DBC"+STR$V%:B$="D"+STR$V%+"VARS"
   120*KEY9L.|M*SP.|M
   130IFK%PRINT"Press SHIFT to scroll screen.";CHR$14
@@ -62,7 +65,7 @@ H% will be 4 the first time around, so we will make a single pass with OPT 4.  T
   210STA fpb
   220LDA fpbase+1
 ```
-Some code  :)  We can miss most of it out for now; it's essential for BCP, but not for the more general build process.
+Some code  :)  We can miss most of it out for now; it's essential for BCP, but not for the more general build process. That's the same regardless of what we are actually building.  BeebAsm's syntax is close enough to that of the BASIC assembler for the code just to drop right in.
 ```
 10050.steps
 10060EQUB5
@@ -128,20 +131,26 @@ In the event of an error while `*SPOOL` is active, we first issue `*SPOOL` to cl
   160UNTILV$="*"
   170*SPOOL
   180ONERROROFF
+```
+We no longer need to stop a `*SPOOL` command, so we can disable our fancy error handling code.
+```
   190$&900="SAVE ALLCODE "+STR$~des_ext_begin+" "+STR$~maths_end+" "+STR$~jump_table
   200CLEAR
 ```
-On a Model B, the variables would have hit the code area.  So we save just what we need and ditch the rest.
+On a Model B, the variables would have hit the code area.  So we save just what we need  (in the form of an OS command, ready to go with embedded hex values and terminating CR)  and ditch the rest.
 ```
   210*L.M.MMC11
   220*L.M.DBC57
   230*L.M.GMC50
   240*L.M.APC17
   250X%=0:Y%=9:CALL&FFF7
+```
+We don't even need the OSCLI command for once :) 
+```
   260PRINT'"*************** ALL DONE ***************"
   270END
 ```
-Now it's just DATA.  This is just like how the old `PROCev` from the old build system worked; except probably a bit safer, since things aren't going to change so often as those days  :)  It's mostly just workspaces and addresses in a `JMP` table anyway.
+Now the rest of it is just DATA.  This is just like how the old `PROCev` from the old build system worked; except probably a bit safer, since things aren't going to change so often as those days  :)  It's mostly just workspaces and addresses in a `JMP` table anyway.
 ```
   280DATAfpb,ssb,cbb,pcb,plb,wlb,rtb,wpb
   290DATAcardbuf,cenX,curX,dstX,pinX,absX,relX
