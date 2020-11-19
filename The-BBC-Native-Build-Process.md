@@ -1,18 +1,31 @@
+Building BCP natively on a real or emulated BBC Micro takes two passes  (of which one is actually a double pass, so maybe it takes three passes).  The 6502 Assembler Source Code is split among several BASIC programs; each of which assembles a section of code, then chainloads the next program.  In the first pass, we are simply collecting label definitions, ignoring ones that we have indicated as not to be exported; by the second pass, we already have correct values for all labels referenced, and can build the code in earnest.  We use the offset facility built into BBC BASIC to assemble the code at a different location in memory from where it would be run, and the fourth, "reload address" parameter of the `*SAVE` command to ensure it runs in its proper intended place.  Once the last code section is assembled and saved, one final program stitches the code together into a single file.
+
 ## PASS ONE ##
 
-`WKS02SC` is just a series of BASIC variable initialisations and assembler label definitions.  It offers the option to enable paged mode, and to display assembled code on the last pass or not.  Its "code"  (really, just some initial defaults in workspace, but with their important labels)  is assembled in one pass and saved.  It then invokes a utility to dump out variable names and contents, straight from BASIC's own storage, as a `*SPOOL` file consisting of a series of immediate-mode BASIC variable definition commands.  Lastly, it chainloads `MTH11SC`.
+During the first pass, each program invokes a utility to export a dump of variable names and contents, straight from BASIC's own storage; this takes the form of a `*SPOOL` file of a series of immediate-mode BASIC variable definition commands, e.g.
+```
+scaleM=&A58
+scaleD=&A5A
+plotmode=&A7F
+parse_cmd=&57F7
+sel_draw_rt=&57FA
+oswrch=&FFEE
+```
+Each program begins by reading this file; the use of immediate mode means a variable takes up no additional space in memory beyond its name, its contents and some sundry housekeeping data.  (Otherwise, there would need to be a program line containing a copy of the name and the human-readable form of the value.  These copies would be redundant once the variable was stored in BASIC's internal database.)  
 
-`MTH11SC` defines function key `f8` to *EXEC the variable dump file, then resume execution using `GOTO 100`.  The use of immediate mode means a variable takes up no additional space in memory beyond its name, its contents and some sundry housekeeping data.  (Otherwise, there would need to be a program line containing a copy of the name and the human-readable form of the value.  These copies would be redundant once the variable was stored in BASIC's internal database.)  This function key is injected into the keyboard buffer and the program `END`s.
+`WKS02SC` is just a series of BASIC variable initialisations and assembler label definitions.  It offers the option to enable paged mode, and to display assembled code on the last pass or not.  Its "code"  (really, just some initial defaults in workspace; but crucially, with their labels)  is assembled in one pass and saved.  It then exports the variables it has just created and chainloads `MTH11SC`.
 
-Once the variables are defined, execution resumes at line 100 -- the use of `GOTO`, as opposed to `RUN`, will preserve the variables we just defined.  The code is then assembled above `HIMEM` with `OPT 4`, which just gathers up all labels defined in the program.  Then we export the variables again, and chainload `DBM57SC`.
+`MTH11SC` defines function key `f8` to *EXEC the variable dump file, then resume execution using `GOTO 100`.  This function key is injected into the keyboard buffer and the program `END`s.
 
-`DBM57SC` imports the variables defined in `MTH11SC`, adds some of its own and chainloads `GFX50SC`.
+Once the variables are read back, execution resumes at line 100, preserving the variables we just defined.  The code is then assembled above `HIMEM` with `OPT 4`, which just gathers up all labels defined in the program.  Then we export the variables again, including the ones we just defined, as well as the ones we read in, and chainload `DBM57SC`.  We will not be saving anything else to disc until the file has grown as large as it is going to get, so the file should have freedom to grow.
+
+`DBM57SC` imports the variables defined in `MTH11SC`, adds some more of its own and chainloads `GFX50SC`.
 
 `GFX50SC` does likewise and chainloads `DES17SC`.
 
-`DES17SC` does likewise, alters some variables and chainloads `MTH11SC` for the second pass.
+`DES17SC` does likewise, alters some variables and chainloads `MTH11SC` for the second pass.  The variables file now contains the correct values for all the variables that we want to export.
 
-This probably could all be done with cassettes, if you had three separate tapes with the BASIC programs, the variables and the assembled output and you were very careful about rewinding so as to go exactly to the beginning of the dump file you just saved and no further.
+_This probably could all be done with cassettes, if you had three separate tapes with the BASIC programs, the variables and the assembled output and you were very careful about rewinding so as to go exactly to the beginning of the dump file you just saved and no further._
 
 ## PASS TWO ##
 
@@ -20,11 +33,11 @@ This probably could all be done with cassettes, if you had three separate tapes 
 
 After the second pass, the assembled code is `*SAVE`d, with the appropriate reload address and an execution address pointing to some convenient RTS instruction, then `DBM57SC` is chain loaded.
 
-`DBM57SC`, `GFX50SC` and `DES17SC` all proceed likewise but at the end, `DES17SC` chainloads `FINALE`.
+`DBM57SC`, `GFX50SC` and `DES17SC` all proceed likewise; but at the end, `DES17SC` chainloads `FINALE`.
 
 `FINALE` reads the final list of exported variables, and dumps out a minimal selection of them to enable the test program `DT42G` to be run.  It then concatenates together the individual machine code sections as `ALLCODE`.
 
-You can edit `FINALE` to `*DELETE` the individual machine code files before saving ALLCODE and this will be saved in the space where they were.
+You can edit `FINALE` to `*DELETE` the individual machine code files before saving ALLCODE, and this will be saved in the space where they were.
 
 ***
 
@@ -79,16 +92,20 @@ Some code  :)  We can miss most of it out for now; it's essential for BCP, but n
 There the assembly code ends and we return to BASIC.
 ```
 15020NEXTJ%
+15025IFH%<4GOTO15050
+```
+Skip the space test  (which would fail anyway)  and variable export  (which is not needed anymore, since we have picked up all labels by this stage).
+```
 15030IF_end>B%PRINT'"***** _end (=&";~_end;") > &";~B%;"! *****"':STOP
 15040PROCev
-15050PRINT'"&";~B%-_end;" bytes slack space at end."
 ```
 **HOUSEKEEPING:** Abort the process if we overflow the space available.  (If you resume the process partway through after correcting an error, a value of B% meant for a different stage can trigger a false positive on this.  Just `G.ERL+10` to go to the line 10 after the line on which the last error occurred.)
 ```
+15050PRINT'"&";~B%-_end;" bytes slack space at end."
 15060C$="SAVE M."+O$+" "+STR$~HIMEM+" +"+STR$~(_end-_begin)+" "+STR$~database_rts+" "+STR$~_begin
 15070IFH%<4OSCLIC$
 ```
-H% will be equal to 4 on the first pass, and either 2 or 3 on the second pass; in which case, we *SAVE the code.  _Note the `*SAVE` will need to be moved before `PROCev` if your VDUMP was assembled to run in the space occupied by the code!  The one in the SSD image is fine, though._
+H% will be equal to 4 on the first pass, and either 2 or 3 on the second pass; in which case, we *SAVE the code.
 ```
 15080CHAIN"GFX50SC"
 15090END
@@ -99,7 +116,7 @@ We probably won't ever actually hit the `END` statement, since execution has usu
 15110DEFFNhex(V%,L%)
 15120=RIGHT$(STRING$(L%,"0")+STR$~V%,L%)
 ```
-This is a rare case of a vestigial function ;) It must have served an important purpose to an evolutionary ancestor.
+This is a rare case of a vestigial function ;) It must have served an important purpose to an evolutionary ancestor long ago.
 ```
 15130DEFPROCev
 15140L%=0
@@ -182,10 +199,10 @@ _after code already assembled._
 
 **TO BUILD IT**
 ```
-$%=TRUE
+S%=TRUE
 CHAIN"VDUMP25"
 ```
-(or just use the `VDUMP` out of the .ssd file.)  Note, if `$%=FALSE` then **the code must be saved by hand!**
+(or just use the `VDUMP` out of the .ssd file.)  Note, if `S%=FALSE` then **the code must be saved by hand!**
 ```
 CHAIN "WKS02SC"
 ```
