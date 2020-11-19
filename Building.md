@@ -1,10 +1,14 @@
 ## BeebAsm Build ##
 
-Main development takes place on this version, which uses the excellent BeebAsm.
+Main development takes place on this version, which uses the excellent [BeebAsm](https://github.com/stardot/beebasm).
 
 ## BBC Native Build ##
 
-This is a secondary target, which will be generated from time to time to ensure the target-side build process is still viable.  _Otherwise, BCP is no BBC application, just a PC application with a runtime dependency on a BBC emulator._
+This is a secondary target, which will be generated from time to time to ensure the [target-side build process](https://github.com/JulieMontoya/BCP_design/wiki/The-BBC-Native-Build-Process) is still viable.  _Otherwise, BCP is no BBC application, just a PC application with a runtime dependency on a BBC emulator._
+
+***
+
+# Old Stuff #
 
 ## bcpdemo2.ssd ##
 
