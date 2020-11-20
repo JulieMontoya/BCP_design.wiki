@@ -189,6 +189,20 @@ Now the rest of it is just DATA.  This is just like how the old `PROCev` from th
 
 ***
 
+# Generalising the Build Process #
+
+Nothing in the build process is specific to BCP, so it should be adaptable to any large project.  As general guidelines:
+
++ You can squeeze enough _readable_ source to produce 2Kbytes of binary into a model B with PAGE=&1900, and still have room for variables.
++ Use _ and £ for variables that are not to be exported; for example, conditional branch targets often have only one reference to themselves.
++ Keep sections self-contained wherever possible.  Obviously a subroutine library will necessarily have many entry points, but the code that makes use of it probably will have fewer entry points.  
++ Use `o%` and `p%` to pass through `O%` and `P%` for contiguous code  (or just don't change the values of O% and P% at the beginning, and rely on their persistence across loading a new program);  but make sure _never_ to try to run a section out of order, and that _includes_ after it has already run once!
++ Watch where your variable dump runs from!  It must be either below PAGE or above HIMEM so as not to stomp on the BASIC program or its variables.  It _is_ safe to overwrite the assembled code.  The final program section will contribute the last of the labels in the first pass, and we can just use this version thenceforth; there is no need to export the variables at all during the second pass.
+
+BCP breaks some of these rules for historical reasons.  _I had already started doing it a certain way before thinking of a better way._  
+
+***
+
 # BCP Beeb Build 3 #
 
 This version is designed to be built entirely in the target environment.
