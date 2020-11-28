@@ -2,6 +2,14 @@
 
 Main development takes place on this version, which uses the excellent [BeebAsm](https://github.com/stardot/beebasm).
 
+## To Build the Latest Version ##
+For the desperately impatient:
+```
+$ nano bcp_main.6502 #    comment where indicated
+$ beebasm -i bcp_main.6502 -di bbcpcb111_nocode.ssd -do bbcpcb111.ssd -v > bcp_main.log
+```
+Then mount and boot `bbcpcb111.ssd` in a BBC Emulator, or transfer the disc image to a real floppy disc and boot in a real BBC Micro.
+
 ## BBC Native Build ##
 
 This is a secondary target, which will be generated from time to time to ensure the [target-side build process](https://github.com/JulieMontoya/BCP_design/wiki/The-BBC-Native-Build-Process) is still viable.  _Otherwise, BCP is no BBC application, just a PC application with a runtime dependency on a BBC emulator._
