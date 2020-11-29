@@ -1,6 +1,6 @@
 ## BeebAsm Build ##
 
-Main development takes place on this version, which uses the excellent [BeebAsm](https://github.com/stardot/beebasm).
+Main development takes place on [this version](https://github.com/JulieMontoya/BCP_design/blob/master/beebasm/README.md), which uses the excellent [BeebAsm](https://github.com/stardot/beebasm).
 
 ## To Build the Latest Version ##
 For the desperately impatient:
