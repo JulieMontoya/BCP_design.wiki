@@ -106,10 +106,14 @@ The **S** command takes no modifiers, just a single parameter: a filename, such 
 
 The **L** command takes no modifiers, just a single parameter: a filename, such as `:1.D.AMP1A`.  This loads a design database from disk.
 
+## OPTIONS (O) ##
+
+The O command sets various options.
+
+* **OL** Layers.  This takes as a parameter a string of 1 and 0 (Y and N also work), and uses them to set the visibility of layers. Each bit in the binary number corresponds to a layer as follows: 3 (eights) = topside copper, 2 (fours) = underside copper, 1 (twos) = topside silkscreen, 0 (units) = underside silkscreen.
+
 _Please ignore_
 
-_OL : Layers_
+_* **OS** Scale.  This takes two parameters which are, respectively, the multiplier and the divisor for scaling thous to logical pixels._
 
-_OL [YN]+ : Select layers to be displayed.  Layer 0 is the underside silkscreen, 1 is the topside silkscreen, 2 is the underside copper and 3 is the topside copper.  For a single-sided board, you can use OL NYYN_
-
-_Layers are numbered as follows: 3 = topside copper, 2 = underside copper, 1 = topside silkscreen, 0 = underside silkscreen.  The parameter is a binary number with each bit corresponding to a layer: the units layer 0, the twos layer 1, the fours layer 2 and the eights layer 3._
+_* **OV** Visibility.  This takes a string of characters which affect the way various features are drawn, as follows:  P = Pads causes pads and vias to be drawn as outlines; p causes pads to be filled.  D = Different causes pads on the topside only to be drawn when they have a different D-code from the corresponding pad on the underside; d draws pads always.  T = Tracks causes tracks to be represented by parallel lines  (which probably will not join up properly on the diagonals, but it's fast ;) ); t causes tracks to be represented as wide lines.  L = Legends causes legends to be hidden; l causes legends to be shown._
