@@ -1,6 +1,6 @@
 Commands consist of a letter, a series of optional modifiers, and optional parameters delimited by spaces.
 
-If a file operation goes wrong, or a command cannot be made sense of, the program will exit to BASIC with an error.
+If a file operation goes wrong, or a command cannot be made sense of, the program will exit to BASIC with a meaningful error message.
 
 ## DRAW (D)
 
@@ -37,18 +37,19 @@ The M command moves components about on screen.  It expects a component designat
 
 _F : Forget -- abandon placing part and select another_
 
-**Space** : Display co-ordinates (in thou)
+**Space** : Display mounting side, rotation angle and co-ordinates (in thou)
 
 **Return** : Place Part  (i.e., store its position, angle and side into the wiring list)
 
 ## RAT NEST (R)
 
-The **R** command draws "rat nest" lines showing which component pins are connected to each other.  These are drawn with an "inverting" action so they can be removed simply by drawing them again.  It does not take any modifiers, but it can take several different kinds of parameters as follows:
+The **R** command draws "rat nest" lines showing which component pins are connected to each other.  These are drawn with an "inverting" action so they can be removed simply by drawing them again.  It takes one modifier, or it can take several different kinds of parameters as follows:
 
 * **R {node no}** -- draws rat nest lines for a particular numbered circuit node  (refer to your scribbled-on wiring diagram ;) )
 * **R {component} {pin}** -- draws rat nest lines connected to a particular pin of a particular component.  
 * **R {component}** -- draws rat nest lines connected to _all_ pins of a particular component.
-* **R** -- draws all rat nets lines.
+* **R** -- draws rat nest lines connected to most recently accessed node; for quick undrawing.
+* **RA** -- draws all rat nets lines.
 
 _* **R {component} {pin} {pin} ...** -- draws rat nest lines connected to each given pin of the component._
 
@@ -105,6 +106,8 @@ The **S** command takes no modifiers, just a single parameter: a filename, such 
 ## LOAD (L) ##
 
 The **L** command takes no modifiers, just a single parameter: a filename, such as `:1.D.AMP1A`.  This loads a design database from disk.
+
+Note for testers:  If you load in a design database saved by an earlier version, you should quit out of the program and check the values at `plbase`, `wlbase`, `route`, `wpbase` and `nextwp` in case you run afoul of any change to the way these were saved. 
 
 ## OPTIONS (O) ##
 
