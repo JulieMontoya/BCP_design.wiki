@@ -1,4 +1,8 @@
-The footprints database consists of a number of records, each having:
+There are actually two footprints databases: a master database which contains all footprints you have designed, and an optimised local copy in each design database containing just the footprints used in that design.  The data format in each case is the same; only the offsets into the lists of pin and silkscreen data are different.
+
+## Footprint Record Format ##
+
+Each record has a fixed-size portion, consisting of:
 * Name
 * Boundary left, right, bottom and top co-ordinates relative to centre
 * Legend X and Y co-ordinates relative to centre, angle and size
@@ -18,7 +22,7 @@ Each instruction in the silkscreen plotting sequence has the following fields:
 * Plot mode: MOVE, DRAW, TRIANGLE or CLOSE
 The CLOSE instruction does a DRAW to the given co-ordinates, then another DRAW to the last point MOVEd to.  This affords an economy of one vertex of a closed shape.  As a special case, MOVE followed immediately by CLOSE draws an outline rectangle, thus affording a further saving.
 
-## The Fixed-Size Portion
+## The Fixed-Size Portion ##
 
 The fixed-size portion of a footprint record is 23 bytes long.
 
@@ -68,7 +72,7 @@ PAD STYLE | D-CODE, 0° / 180° | D-CODE, 90° / 270° | *
 
 * _D30-D39 are extensions to the original Gerber file format -- they probably will be supported on all modern photoplotters._
 
-## The Silkscreen Outline
+## The Silkscreen Outline ##
 
 Like the pin records, silkscreen vertex records are flattened into one list; each footprint has an offset into the list and a length.  
 
@@ -82,7 +86,7 @@ X:7 | X:6 | X:5 | X:4 | X:3 | X:2 | X:1 | K:1 | Y:7 | Y:6 | Y:5 | Y:4 | Y:3 | Y:
 
 After unpacking as a standard co-ordinate pair, we perform an `ASL` on the low bytes of X and Y, with a `ROL A` after each shift so as to catch the bits that fell out of the end in the accumulator.
 
-## Header
+## File Header ##
 
 The 23-byte fixed portion conveniently allows 11 footprint records and a 3-byte header to fit in a single page.  If we have 22 or fewer different footprints in our database, then no record will require an access which crosses a page boundary and incurs a clock cycle penalty.  We may need to contrive matters so the 23rd footprint in a database is a rarely-used one.
 
@@ -91,7 +95,9 @@ The header format is as follows:
 BYTES | BITS | MEANING
 ------|------|--------
 0     |      | Number of footprints
-1     | 4-7  | Length of fixed portions in 256-byte pages
+1     | 4-7  | Length of silkscreen records portion in 256-byte pages
 1     | 3-0  | Length of pin records portion in 256-byte pages
 2     | 4-7  | Currently 1, reserved for future use
 2     | 3-0  | Currently 1, will indicate packing format in future versions
+
+This is used in the post-`LOAD` subroutine to work out the values in `fpbase`, `pnbase`, `ssbase` and `plbase`.  **Testers please note, you may have to adjust these values when `LOAD`ing databases saved by earlier versions!**
