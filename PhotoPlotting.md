@@ -89,3 +89,22 @@ done
 The reason for this is, we need to find the greatest Y difference and the greatest X difference in order to work out whether we are dealing with a "tall" triangle or a "wide" one; so we might as well make two copies of the points, sort one copy according to X, sort the other copy according to Y, and then we know where in workspace the smallest and largest X co-ordinates are and where the smallest and largest Y co-ordinates are.  If we find the height greater than the width, we just use the points sorted by X as our working copies.  If we find the width greater than the height, we overwrite the working copies of the points with the co-ordinates sorted on Y.
 
 The calculation routines can have the addresses of the cross-sums, differences and (when evaluating the cross-sums) a point on the line passed in registers.  (The known co-ordinate can be loaded into the multiplier before calling the subroutine to find the other co-ordinate, which will remain in the quotient.)
+
+## Generating Text on the Photoplotter ##
+
+Text is rendered on the photoplotter as simple lines, using a vector font integral to BCP.
+
+Some liberties have been taken with the character set as follows:
+
++ **EOR SIGN ^** The exclusive-or / power sign ^ renders as a non-spacing overbar the width of a standard upper-case character, over the following character.  For example ^K would render as K-bar; "not ready" might be represented ^R^D^Y. 
++ **OPEN POSH BRACKET {** An opening "posh" bracket renders as a micro sign µ (Greek lower case mu).
++ **VERTICAL BAR |** A vertical bar renders as an earth sign ⏚.
++ **CLOSE POSH BRACKET }** A closing "posh" bracket renders as an ohms sign Ω (Greek upper case Omega).
+
+Text is drawn using aperture D70, as used for the silkscreen and track width "1".
+
+## The Font Format ##
+
+Each character 32-127 has a variable-length record and a 2-byte fixed-length record giving the address in memory and length of the variable portion, bit-packed so as to allow a 5-bit length and an 11-bit offset from the base address.  The variable-length portion is a series of bytes, each containing an X and a Y co-ordinate in the range -8 .. +7.  These co-ordinates represent relative movements, starting from the top left-hand corner of the character's bounding rectangle  (chosen to be as on screen on the BBC Micro)  and finishing at the intended top left-hand corner of the following character.  The first and last moves are always made without drawing  (i.e., with the light off).  To allow for moves without drawing in mid-character, an X or Y value of -8 is interpreted as "move without drawing, treating this -8 as zero".  This allows orthogonal moves to be specified in a single byte.  (-8,-8) will be interpreted as "treat the following co-ordinate pair as a move without drawing"  This allows diagonal moves to be represented directly, as opposed to as taxicab moves.  The X and Y values are then multiplied by the character size and added to the current position to give the new position.
+
+Characters are based on lines constructed between a grid of 5 points across by 7 points high for a standard character; though it is possible for the tails of lower-case letters to extend outside this range.  Font sizes thus represent one quarter of the height of a standard lower-case character.
