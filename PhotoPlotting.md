@@ -105,6 +105,22 @@ Text is drawn using aperture D70, as used for the silkscreen and track width "1"
 
 ## The Font Format ##
 
-Each character 32-127 has a variable-length record and a 2-byte fixed-length record giving the address in memory and length of the variable portion, bit-packed so as to allow a 5-bit length and an 11-bit offset from the base address.  The variable-length portion is a series of bytes, each containing an X and a Y co-ordinate in the range -8 .. +7.  These co-ordinates represent relative movements, starting from the top left-hand corner of the character's bounding rectangle  (chosen to be as on screen on the BBC Micro)  and finishing at the intended top left-hand corner of the following character.  The first and last moves are always made without drawing  (i.e., with the light off).  To allow for moves without drawing in mid-character, an X or Y value of -8 is interpreted as "move without drawing, treating this -8 as zero".  This allows orthogonal moves to be specified in a single byte.  (-8,-8) will be interpreted as "treat the following co-ordinate pair as a move without drawing"  This allows diagonal moves to be represented directly, as opposed to as taxicab moves.  The X and Y values are then multiplied by the character size and added to the current position to give the new position.
+Each character 32-127 has a variable-length record and a 2-byte fixed-length record giving the address in memory and length of the variable portion, bit-packed so as to allow a 5-bit length and an 11-bit offset from the base address.
 
-Characters are based on lines constructed between a grid of 5 points across by 7 points high for a standard character; though it is possible for the tails of lower-case letters to extend outside this range.  Font sizes thus represent one quarter of the height of a standard lower-case character.
+BYTE | BITS | MEANING
+-----|------|--------
+0    | 0-7  | offset bits 0-7
+1    | 0-2  | offset bits 8-10
+1    | 3-7  | length 
+
+The variable-length portion is a series of bytes, each containing an X co-ordinate in the range 0 .. 7 and a Y co-ordinate in the range -12 .. +3.  These co-ordinates are measured relative to the top left-hand corner of the character's bounding rectangle  (chosen to be as on screen on the BBC Micro)  and finishing at the intended top left-hand corner of the following character.  Bit 7 is 1 for move, 0 for draw; bits 6-4 are the X co-ordinate, and bits 3-0 are the Y co-ordinate.
+
+BITS | MEANING
+-----|-------------------
+7    | 1 = move, 0 = draw
+4-6  | X
+0-3  | Y
+
+The X and Y values are multiplied by the font size, and flipped and rotated as required to get the co-ordinates of each point in the character.  The last co-ordinate pair, which indicates the starting point for the next character, is copied over the starting point ready for the next character to begin there.
+
+Characters are based on lines constructed between a grid of 5 points across by 7 points high for a standard character; though not every character fills this width, and it is possible for, e.g., the "overbar" character and the tails of lower-case letters, to extend outside this range  (X can be anything from 0 .. 7, Y can be anything from -12 .. 3).  The font size thus represents one quarter of the height of a standard lower-case character.
