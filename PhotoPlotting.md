@@ -4,11 +4,52 @@ Plotoplotting machines, as invented by the Gerber corporation, work by exposing 
 
 The earliest mechanical photoplotters used a wheel with 24 positions for apertures, selected with the codes D10-D29 and D70-D73.  Modern machines use a laser and create shapes under software control, but they use  (an extended version of)  the same command language to control them, in particular supporting the complete range of apertures D10-D99.
 
-BCP uses D10-D19 for component pads, D20-D29 for rotated versions of the same shape pads, D70 for silkscreen outlines and track width 1 and D71-73 for track widths 2-4.  It ideally would require also at least D80-D83 from the extended set, for vias corresponding to the relevant track widths, D30-D39 to support extra pad shapes and D74-D79 and D90-D99 to support extra track widths; but an _aperture substitution_ mechanism exists to allow just the basic 24 apertures to be used.  (I am not certain whether anybody is still using an ancient mechanical photoplotter, but I know for sure that people are still using BBC Micros  ;)  so I guess anything is possible.)
+BCP uses D10-D19 for component pads, D20-D29 for rotated versions of the same shape pads, D70 for silkscreen outlines and track width 1 and D71-73 for track widths 2-4.  It ideally would require also at least D80-D83 from the extended set, for vias corresponding to the relevant track widths, D30-D39 to support extra pad shapes and D74-D79 and D84-D99 to support extra track widths; but an _aperture substitution_ mechanism exists to allow just the basic 24 apertures to be used.  (I am not certain whether anybody is still using an ancient mechanical photoplotter, but I know for sure that people are still using BBC Micros  ;)  so I guess anything is possible.)
+
+Aperture | Mode  | Used For
+---------|-------|-------------------------------
+D10-D19  | Flash | Pad shapes 1-10, 0° and 180°
+D20-D29  | Flash | Pad shapes 1-10, 90° and 270°
+D30-D34* | Flash | Pad shapes 11-15, 0° and 180°
+D35-D39* | Flash | Pad shapes 11-15, 90° and 270°
+D70      | Draw  | Silkscreen outlines
+D70-D73  | Draw  | Track widths 1-4
+D74-D79* | Draw  | Track widths 5-10
+D80-D89* | Flash | Vias on tracks of widths 1-4
+D90-D94* | Draw  | Track widths 11-15
+D95-D99* | Flash | Vias on tracks of widths 11-15
 
 ## Aperture Substitution ##
 
 To allow for the fact that some pads are circular or square and thus do not need two copies, it is possible to use positions in the range D20-D29 to substitute for other codes.  For instance, if D10 is an oblong pad shape, D20 will need to be its rotated form; but if D11 is round, D21 becomes redundant and can be used as a substitute for D81, which would normally be used for the via associated with a track of width 2.  
+
+## Plotting Options ##
+
+The following plotting options are available:
+1. Underside Copper
+2. Topside Copper
+3. Underside Solder Mask for Single Sided Board
+4. Underside Solder Mask for Double Sided Board
+5. Topside Solder Mask
+6. Topside Silkscreen for Single Sided Board
+7. Topside Silkscreen for Double Sided Board
+8. Underside Silkscreen
+9. Composite Plot (User Defined)
+
+In the case of single-sided boards, vias will be included in the solder mask plot and copper tracks on the topside will be included in the silkscreen plot: this allows wire links to be routed directly as tracks on the topside, the pads used for them exposed for soldering  (normally, vias would be left covered by solder resist)  and their positions to be marked on the silkscreen  (normally, they would just be copper tracks).
+
+It is also possible to generate a composite plot with any combination of the following features:
++ Silkscreen outlines on the underside
++ Component legends on the underside
++ Component boundary boxes on the underside
++ Silkscreen outlines on the topside
++ Component legends on the topside
++ Component boundary boxes on the topside
++ Component pads on the underside
++ Component pads on the topside
++ Component pads on inner layers
++ Tracks on any layer or combination of layers
++ Vias
 
 ## Generating Triangles on the Photoplotter ##
 
