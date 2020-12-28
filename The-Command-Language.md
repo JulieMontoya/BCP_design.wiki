@@ -111,10 +111,14 @@ Note for testers:  If you load in a design database saved by an earlier version,
 
 ## OPTIONS (O) ##
 
-The O command sets various options.
+The O command sets various options relating to how things are displayed on screen.
 
 * **OL** Layers.  This takes as a parameter a string of 1 and 0 (Y and N also work), and uses them to set the visibility of layers. Each bit in the binary number corresponds to a layer as follows: 3 (eights) = topside copper, 2 (fours) = underside copper, 1 (twos) = topside silkscreen, 0 (units) = underside silkscreen.
 
 * **OS** Scale.  This takes two parameters which are, respectively, the multiplier and the divisor for scaling thous to logical pixels.  **NB** You need to do **VH** after **OS** -- this will be addressed shortly.
 
-* **OV** Visibility.  This takes a string of characters which affect the way various features are drawn, as follows:  P = Pads causes pads and vias to be drawn as outlines; p causes pads to be filled.  D = Different causes pads on the topside only to be drawn when they have a different D-code from the corresponding pad on the underside; d draws pads always.  T = Tracks causes tracks to be represented by parallel lines  (which probably will not join up properly on the diagonals, but it's fast ;) ); t causes tracks to be represented as wide lines.  L = Legends causes legends to be hidden; l causes legends to be shown.
+* **OV** Visibility.  This takes a string of characters which affect the way various features are drawn, as follows:
+ **P** = **P**ads -- causes pads and vias to be drawn as outlines; **p** causes pads to be filled.
+ **D** = **D**ifferent -- causes pads on the topside only to be drawn when they have a different D-code from the corresponding pad on the underside; **d** draws pads always.
+ **T** = **T**racks -- causes tracks to be represented by parallel lines  (which probably will not join up properly on the diagonals, but it's fast ;) ); **t** causes tracks to be represented as wide lines.
+ **L** = **L**egends -- causes component legends to be hidden; **l** causes legends to be shown.
