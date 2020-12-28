@@ -253,3 +253,10 @@ You can draw saved routes by crashing out of the program, setting `A%=0` and pre
 
 
 Focus will now shift fully to development under BeebAsm, since the concept of a native build has been proven.  
+
+## The Photoplotter Font Generation Program ##
+
+This source file is a little bit special, as it does not contain any assembly language, but rather generates its output directly from embedded `DATA` statements; however, it can optionally _generate_ the BeebAsm source for the photoplotter font from the same DATA.  It is actually a _triple_-purpose program since if it is run in a graphics mode, it can draw the characters on screen; this is obviously deliberately kept from testing in case it is useful in future.
+
+If the program is modified to change the font while retaining some way of previewing the changes, the assembly language output can be saved and then extracted from the disc image; you will need to do this in order to build the new version in BeebAsm.
+
