@@ -51,6 +51,16 @@ It is also possible to generate a composite plot with any combination of the fol
 + Tracks on any layer or combination of layers
 + Vias
 
+This would allow e.g. an assembly drawing to be produced showing the component outline overlaid on the track pattern.
+
+## Silkscreen and Pads ##
+
+Silkscreen outlines, bounding boxes and legends are all drawn with the aperture D70.  Pads are flashed with their corresponding apertures.  We step through each component in turn, seeing which side of the board it is mounted.  Each pin has, along with its co-ordinates, a pad shape on the mounted side, a pad shape on the opposite side and a hole size.  The hole size is used to determine a pad size to be used on inner layers, from the selection used for vias; if no suitable aperture is found, the pad on the non-mounted side will be used as a last resort.
+
+## Tracks and Vias ##
+
+Via positions are implicitly embedded in the routed track data, since a waypoint can be _either_ a vertex _or_ a layer/width change, and are obtained by linearly stepping along routes.  Vias necessarily appear on all layers, in order to give something for the metal through-hole plating to adhere to.  We keep track of the current layer and width  (which determines the aperture we will use to draw track segments)  and send appropriate instructions to the photoplotter when the track is on a layer we are interested in.  Vias, if we are drawing them, are flashed with the appropriate aperture chosen according to the larger of the widths of the tracks on the layers we came from and to.
+
 ## Generating Triangles on the Photoplotter ##
 
 The BBC Micro provides an instruction to draw a triangle just by specifying its vertices.  A standard photoplotter does not support anything like this, so BCP's report generation program will have to do this itself.
@@ -177,3 +187,16 @@ BITS | MEANING
 The X and Y values are multiplied by the font size, and flipped and rotated as required to get the co-ordinates of each point in the character.  The last co-ordinate pair, which indicates the starting point for the next character, is copied over the starting point ready for the next character to begin there.
 
 Characters are based on lines constructed between a grid of 5 points across by 7 points high for a standard character; though not every character fills this width, and it is possible for, e.g., the "overbar" character and the tails of lower-case letters, to extend outside this range  (X can be anything from 0 .. 7, Y can be anything from -12 .. 3).  The font size thus represents one quarter of the height of a standard lower-case character.
+
+
+## Plotting Points ##
+
+The workspace variable `plotmode` is used in the photoplotting subroutines to select a plotting mode as follows:
+
+Value | Meaning
+------|--------------------------------------------------------------
+4     | Move to given co-ordinates  (D02)
+5     | Draw to given co-ordinates using current aperture  (D01)
+69    | Move to given co-ordinates and flash current aperture  (D03)
+85    | Draw triangle based on given point and last 2 points visited  (lots of D02 and D03 .....)
+
