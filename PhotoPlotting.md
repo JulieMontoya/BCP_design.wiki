@@ -26,19 +26,22 @@ To allow for the fact that some pads are circular or square and thus do not need
 ## Plotting Options ##
 
 The following plotting options are available:
-1. Underside Copper
-2. Topside Copper
-3. Underside Solder Mask for Single Sided Board
-4. Underside Solder Mask for Double Sided Board
-5. Topside Solder Mask
-6. Topside Silkscreen for Single Sided Board
-7. Topside Silkscreen for Double Sided Board
-8. Underside Silkscreen
+1. Underside Copper => pads on underside, tracks on layer 2, vias
+2. Topside Copper => pads on topside, tracks on layer 3, vias
+3. Underside Solder Mask for Single Sided Board => pads on underside, vias
+4. Underside Solder Mask for Double Sided Board => pads on underside
+5. Topside Solder Mask => pads on topside
+6. Topside Silkscreen for Single Sided Board => topside silkscreen, topside legends, tracks on layer 3
+7. Topside Silkscreen for Double Sided Board => topside silkscreen, topside legends
+8. Underside Silkscreen => underside silkscreen, underside legends
 9. Composite Plot (User Defined)
 
 In the case of single-sided boards, vias will be included in the solder mask plot and copper tracks on the topside will be included in the silkscreen plot: this allows wire links to be routed directly as tracks on the topside, the pads used for them exposed for soldering  (normally, vias would be left covered by solder resist)  and their positions to be marked on the silkscreen  (normally, they would just be copper tracks).
 
-It is also possible to generate a composite plot with any combination of the following features:
+## Composite Plots ##
+
+If it is desired to create a composite plot with a non-standard combination of items, select option 9 from the menu to select any combination of component features, track routing layers and vias  (which effectively exist on all layers, in order to give the through-hole plating something to adhere to).
+
 + Silkscreen outlines on the underside
 + Component legends on the underside
 + Component boundary boxes on the underside
@@ -52,6 +55,20 @@ It is also possible to generate a composite plot with any combination of the fol
 + Vias
 
 This would allow e.g. an assembly drawing to be produced showing the component outline overlaid on the track pattern.
+
+## Creating Photoplot Files ##
+
+When the photoplotting program is run, a menu will be displayed with the standard plotting options:
+
+![Standard Plot Menu](https://github.com/JulieMontoya/BCP_design/blob/master/screenshots/bcp_ppmenu1s.png?raw=true)
+
+These will generate photoplots with the correct combination of features already included to match the description.  (The single sided solder mask exposes vias on the underside for soldering, and the single sided silkscreen includes track segments on the topside.  This allows wire links to be inserted into the design just by routing tracks on the topside.)
+
+To generate a composite plot, select option 9 from the main photoplotting menu.  The screen will change to look like this:
+
+![Composite Plot Menu](https://github.com/JulieMontoya/BCP_design/blob/master/screenshots/bcp_ppmenu2s.png?raw=true)
+
+Enter a number 0-15 to toggle a design layer on or off, a letter A-K to turn a design feature on or off, or a full stop . when all desired options are indicated by a star between the brackets.  
 
 ## Silkscreen and Pads ##
 
