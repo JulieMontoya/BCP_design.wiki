@@ -41,18 +41,62 @@ If you end up having to type the wiring list into an actual BBC computer, which 
 1. Edit the design file generator program directly and include each line in a `DATA` statement.
 1. Create a nonsense BASIC program with line numbers -- it won't be checked for syntax if you don't try to RUN it -- and `*SPOOL` it to disc.  This can be read into the design file generator; line numbers -- and any spaces after them before the designator -- will be ignored.
 
+
+# Fundamentals #
+
+A design in BCP can be thought of as several layers  (not just layers of circuit board, but layers of abstraction).  The most fundamental is a list of permitted pad shapes and track widths, with a via  (a virtual pad around plated-through holes where a track changes layers)  associated with each track width.  Built upon this layer is a library of component footprints: sets of pads representing components, and corresponding silkscreen outlines.
+
+The footprints library and aperture list provide a solid foundation for the components in the wiring list to be represented on screen or in manufacturing files.  The wiring list is the first user-supplied layer; it is a machine-readable description of the components that make up the circuit and how they are connected together.  (It is to a wiring diagram as a MIDI file is to a page of sheet music.)  The final layer, supplied by the user, describes the placement of components within the board space and the routing of wired connections between them.
+
+## Defining Apertures ##
+
+Some aperture definitions are built into BCP at assembly time, but the Utilities disc contains a program for editing them.  (Apertures refer to pre-defined shapes used on the photoplotter to draw pads and tracks.)  BCP allows four possible aperture shapes:
++ OBLONG -- a rounded rectangle with a central hole.
++ RECTANGLE WITH HOLE
++ RECTANGLE
++ CIRCLE
+
+All non-circular pads have a length and a width.  Circular pads may be "rings" with an outer diameter and an inner diameter, or "discs" if the inner diameter is set to zero.  Note that the "hole" in a pad is independent of the drill size, which is specified as part of the component footprint that called up the pad.  This means the same pad shape could be used, with different sized holes, for resistors or diodes of various power ratings; the limiting factor being the width of the pad versus the drill diameter.  As the remaining portion either side of the drilled hole gets smaller, it is more easily damaged during drilling.
+
+The apertures also determine the track widths available using the **1**-**4** keys in the design editor  (there is no way at present to select widths 5-15, but all parts of BCP are already designed to handle them).  Track width 1 will also be used to draw silkscreen outlines.
+
+Wherever a track changes layers away from a component pin, a via is automatically created.  This consists of a round virtual pad, twice the width of the track, with a drilled hole which will be plated through to complete the connection.  The copper pads provide something for the metallisation to adhere to.  It is possible to change both layer and width at a via; in this case, the larger diameter pad will be used on both layers, as it determines the drill size.
+
+Use pad shapes sparingly!  It is always possible to create a new footprint, but pad shapes are common to all footprints within a library; if you change a pad shape which has already been used in one or more footprints, those footprints will be affected.  If this is unavoidable, you probably should create a new working disc, with a footprints library containing only footprints based on the new aperture definitions.
+
+
 ## Creating Footprints ##
+
+Footprints are defined by `DATA` statements in a BASIC program.
+
+A footprint refers to the physical pattern of pads and a silkscreen outline associated with a particular package.  It is otherwise independent of value; the included `DIP8` footprint could be used for a 555 timer, a dual op-amp such as LM2904 or a microcontroller.  All resistors bent to the same pitch can share the same footprint, almost independent of power rating as long as there is sufficient width to accommodate the necessary hole size.  Diodes of the same power rating but different PIVs would use similar footprints, but with a stripe marking the cathode, and so forth.
+
+A footprint definition includes:
++ Name
++ Number of pins
++ Bounding box co-ordinates
++ Legend position
++ Legend size
++ Legend rotation
++ Number of points in silkscreen outline
++ Pins
++ Silkscreen outline
+
+Footprint names can be up to 7 characters, beginning with a letter.  The footprint name is specified directly in the input file.
+
 
 The centre of the component package is by definition at (0,0) and terminals should be disposed as symmetrically as possible.
 
 ### Pins ###
-Pin co-ordinates are given in thou., and must be whole numbers.  Each pin also has an aperture code  (D-code)  for each side  (mounted and opposite), indicating its shape, and a drill size  (in tenths of a millimetre).  You can use up to 15 apertures in a design  (only 10, if you are using a _very old_ photoplotter).  Rotated versions will be generated automatically where necessary.  (Or indeed, where _un_necessary .....  But all this is handled transparently anyway.  You don't need to know the actual D-code numbers, but they are D10-D19 and D30-D34, and D20-D29 and D35-D39 for the corresponding pads rotated 90 degrees.)
+Each pin has:
++ An X and Y co-ordinate, measured in thou from the centre of the component package which is taken as (0,0). 
++ A pad shape on the side of the board on which it is mounted; this is a number 1-15, or 0 for no pad.
++ A pad shape on the opposite side of the board, likewise.
++ A hole size; this is in tenths of a millimetre, 0 meaning no hole.
 
-Each pin record occupies 5 bytes and all the pins within a footprint must fit within a maximum of 256 bytes, so the maximum number of pins allowed in a footprint is 51.
+Each pin record occupies 5 bytes  (three for the co-ordinates, one for the pad shapes and one for the hole size)  and all the pins within a footprint must fit within a maximum of 256 bytes, so the maximum number of pins allowed in a footprint is 51.
 
 _Tool to show which D-codes are already present in a design and which are available to assign to new footprints_
-
-Footprint names can be up to 7 characters, beginning with a letter.
 
 _Footprint description database_
 
@@ -67,7 +111,7 @@ The silkscreen outline is drawn with the following commands:
 
 As a special case, **M**ove followed immediately by **C**lose draws a hollow rectangle with the given opposite vertices, and the other pair automatically calculated.
 
-The resolution of the silkscreen outline is restricted to 2 thou.
+The resolution of the silkscreen outline is restricted to 2 thou.  This is because the least significant bit of each co-ordinate is robbed to store the plot mode.  Each vertex requires 3 bytes, so a maximum of 85 vertices can be accommodated in a single footprint.
 
 ### The Boundary ###
 
