@@ -121,3 +121,8 @@ The boundary should encompass the entire component, including silkscreen outline
 
 The design file creator will ask for the amount of space to reserve for each section within the design  (footprint headers, pin definitions, silkscreen definitions, parts list, wiring list, route headers and waypoints).  If you select values that are too small, the program will `STOP` and display a message telling what went wrong; you can then just try again, reserving more space this time.
 
+## Designing the Board ##
+
+Once you have the design database file prepared, you can start the design program.  
+
+The full command language reference may be found [here](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language).  A very quick summary follows:  **M** move {component} e.g. **M R12**, use usual BBC direction keys ZX:/ to move, 1234 select rotation, 56 select side, 7890 select step size, SPACE cursor pos, RETURN place.  **W** wire {beginning component} {pin} [{ending component} {pin}] e.g. **W ZD1 2 C1 2**; 1234 select track width, 5 topside, 6 underside, 7890 step; N next destination pin; RETURN add vertex; @ finish. **VL VR VU VD VH** viewport left / right / up / down / home.
