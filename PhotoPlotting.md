@@ -38,9 +38,9 @@ The photoplotting program can also generate CNC drill files.  Select option 10 f
 
 ## Supplementary Information ##
 
-The photoplot files produced by BCP contain embedded aperture definitions, so there is no need for a separate aperture wheel file.  The aperture definitions are repeated in human-readable form, in case you are using a photoplotter that does not support embedded apertures.
+The photoplot files produced by BCP contain embedded aperture definitions, so there is no need for a separate aperture wheel file.  The aperture definitions are repeated in human-readable form, in case you are using a photoplotter that does not support embedded apertures.  Human-readable comments will be inserted into the output, which might help if you need to edit the files later.
 
-The drill files produced by BCP contain embedded drill rack information, in both machine and human readable forms.
+The drill files produced by BCP contain embedded drill rack information, in both machine and human readable forms, although the sorting of the holes to minimise head movements destroys the association between holes and their parents.
 
 The photoplot and drill files produced by BCP have been tested against the most popular online viewers.
 
