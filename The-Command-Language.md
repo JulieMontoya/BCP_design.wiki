@@ -58,6 +58,8 @@ _* **R {component} {pin} {pin} ...** -- draws rat nest lines connected to each g
 The W command allows you to route connections.  This works as though there were a piece of elastic from the starting point to the destination, which can be passed around pins to insert vertices.
 
 * **W {component} {pin}** e.g. W R2 1 begins routing from R2 pin 1.
+* **W {component} {pin} {component} {pin}** e.g. W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  (If the pin given is not connected to the wanted circuit node, BCP will search forwards through the wiring list for the next connected pin.)
+* **W {component} {pin} {component}** e.g. W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2, or the next connected pin in the wiring list, already selected as destination.  (In other words, it is equivalent to specifying pin 1 of the destination component and relying on BCP to search for the next connected pin.)
 
 ### KEYS
 
@@ -82,8 +84,6 @@ The W command allows you to route connections.  This works as though there were 
 **DELETE** : Backspace:  removes the last vertex added, and allows the "elastic" to snap back to the point before that.  _(If the most recent waypoint was a layer or width change, nothing moves, but the previous layer and width will be restored.)_
 
 _Please ignore_
-
-_W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  (If the pin given is not connected to the wanted circuit node, BCP will search forwards through the wiring list for the next connected pin.)  W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2, or the next connected pin in the wiring list, already selected as destination._
 
 _WN : Wire Next.  Begins routing from the next pin on the current part  (or pin 1 of the next part, if that was the last pin.)_
 
@@ -122,3 +122,14 @@ The O command sets various options relating to how things are displayed on scree
  **D** = **D**ifferent -- causes pads on the topside only to be drawn when they have a different D-code from the corresponding pad on the underside; **d** draws pads always.
  **T** = **T**racks -- causes tracks to be represented by parallel lines  (which probably will not join up properly on the diagonals, but it's fast ;) ); **t** causes tracks to be represented as wide lines.
  **L** = **L**egends -- causes component legends to be hidden; **l** causes legends to be shown.
+
+LETTER | MENMONIC  | MEANING
+-------|-----------|------------------------------------------
+**P**  | Pads      | Draw component pads and vias as outlines
+**p**  | Pads      | Draw component pads and vias solid
+**D**  | Different | Don't draw pad on topside if same shape as underside
+**D**  | Different | Always draw pad on topside
+**T**  | Tracks    | Draw tracks as pairs of parallel lines
+**t**  | Tracks    | Draw tracks as wide lines
+**L**  | Legends   | Hide component legends
+**l**  | Legends   | Show component legends
