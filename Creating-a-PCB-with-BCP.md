@@ -46,7 +46,9 @@ If you end up having to type the wiring list into an actual BBC computer, which 
 
 A design in BCP can be thought of as several layers  (not just layers of circuit board, but layers of abstraction).  The most fundamental is a list of permitted pad shapes and track widths, with a via  (a virtual pad around plated-through holes where a track changes layers)  associated with each track width.  Built upon this layer is a library of component footprints: sets of pads representing components, and corresponding silkscreen outlines.
 
-The footprints library and aperture list provide a solid foundation for the components in the wiring list to be represented on screen or in manufacturing files.  The wiring list is the first user-supplied layer; it is a machine-readable description of the components that make up the circuit and how they are connected together.  (It is to a wiring diagram as a MIDI file is to a page of sheet music.)  The final layer, supplied by the user, describes the placement of components within the board space and the routing of wired connections between them.
+The footprints library and aperture list provide a solid foundation for the components in the wiring list to be represented on screen or in manufacturing files.  The **wiring list** is the first user-supplied layer; it is a machine-readable description of the components that make up the circuit and how they are connected together.  (It is to a wiring diagram as a MIDI file is to a page of sheet music: each can be interpreted to give the exact same instructions.)  The final layer, supplied by the user, describes the placement of components within the board space and the routing of wired connections between them.
+
+Some footprints and apertures have already been defined.  You will probably need to create some additional ones for your own designs
 
 ## Defining Apertures ##
 
@@ -60,7 +62,7 @@ All non-circular pads have a length and a width.  Circular pads may be "rings" w
 
 The apertures also determine the track widths available using the **1**-**4** keys in the design editor  (there is no way at present to select widths 5-15, but all parts of BCP are already designed to handle them).  Track width 1 will also be used to draw silkscreen outlines.
 
-Wherever a track changes layers away from a component pin, a via is automatically created.  This consists of a round virtual pad, twice the width of the track, with a drilled hole which will be plated through to complete the connection.  The copper pads provide something for the metallisation to adhere to.  It is possible to change both layer and width at a via; in this case, the larger diameter pad will be used on both layers, as it determines the drill size.
+Wherever a track changes layers away from a component pin, a via is automatically created.  This consists of a round virtual pad with a hole drilled in it which will be plated through to complete the connection from one side of the board to the other.  The copper pads provide something for the metallisation to adhere to.  The diameter of the pad is equal to the width of the track plus the diameter of the hole.  It is possible to change both layer and width at a via; in this case, the larger diameter pad will be used on both layers, as it determines the drill size.
 
 Use pad shapes sparingly!  It is always possible to create a new footprint, but pad shapes are common to all footprints within a library; if you change a pad shape which has already been used in one or more footprints, those footprints will be affected.  If this is unavoidable, you probably should create a new working disc, with a footprints library containing only footprints based on the new aperture definitions.
 
