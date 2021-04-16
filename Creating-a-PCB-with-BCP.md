@@ -1,4 +1,4 @@
-The first thing you will need, obviously, is a wiring diagram!  You will require at least one pristine copy, and several more which you will need to scribble on.  You may also need data sheets for the parts in your design if you have to create any new footprints.  (We took especial care to ensure that at least one vital part was not included in the master footprint file   ;) )  
+The first thing you will need, obviously, is a wiring diagram!  You will require at least one pristine copy, and several more which you will need to scribble on.  You may also need data sheets for the parts in your design if you have to create any new footprints.  (We took especial care to ensure that at least one vital part was not included in the master footprint file   ;) )  A list of footprints already included on the BCP utilities disc is available [on this page](https://github.com/JulieMontoya/BCP_design/wiki/The-Footprints-Database), which also explains how to add your own new ones.
 
 ## Initial Requirements
 
