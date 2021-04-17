@@ -16,7 +16,9 @@ It is possible to create a PCB design from a wiring list and produce photoplot a
 
 # QUICK START #
 
-Download the main and utilities disc images.  Run the footprints generator and aperture editor to see what you will need to add for yourself.  Design  (on paper)  any new footprints that will be required in your design  (and any apertures that will also be required)  and see [here](https://github.com/JulieMontoya/BCP_design/blob/master/utils/README.MD) to find out how to extend the `FPGEN` program; then `RUN` it and `*SAVE` your footprint library.  Create a wiring list similar to a SPICE input file  (deck)  but with an additional * on each line and a field containing the footprint name:
+Download the main and utilities disc images.  Run the footprints generator and aperture editor to see what you will need to add for yourself.  Design  (on paper)  any new footprints that will be required in your design  (and any apertures that will also be required)  and see [here](https://github.com/JulieMontoya/BCP_design/blob/master/utils/README.MD) to find out how to extend the `FPGEN` program; then `RUN` it and `*SAVE` your footprint library.
+
+Create a wiring list similar to a SPICE input file  (deck)  but with an additional * on each line and a field containing the footprint name:
 ```
 D1 11 9 1N4007 * D1A4X1
 C1 9 0 100U * CE5X1
@@ -24,7 +26,7 @@ R1 9 8 100 * RQ4X1
 ZD1 0 8 BZV84C6V8 * D1A4X1
 C3 8 0 100N * CP2X1
 ```
-If you have no better way to get this into a text file on the target, create `DATA` statements with one component "card" per line in speech marks and insert these right into the `WL2DES` program, following the example already at lines 20000 onwards.  Run the program.  Accept the default sizes for each section at first; you will only need to increase them if the program stops with an error.  `*SAVE` the design database once it is successfully created.
+If you have no better way to get this into a text file on the target, create `DATA` statements with one component "card" per line in speech marks and insert these right into the `WL2DES` program [here](https://github.com/JulieMontoya/BCP_design/blob/master/utils/WL2DES), following the example already at lines 20000 onwards.  Run the program.  Accept the default sizes for each section at first; you will only need to increase them if the program stops with an error.  `*SAVE` the design database once it is successfully created.
 
 Note that if you edited the aperture definitions, you will need to copy them over to the main disc.  Apertures occupy the first 64 bytes of workspace; the entire workspace is held in a file `M.PAGEA`.  You will therefore need to `*LOAD M.PAGEA` from the design disc, `*LOAD` your new apertures over the top of the ones that were there before, then `*SAVE M.PAGEA A00 B00` to save them to the design disc.
 
