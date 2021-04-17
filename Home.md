@@ -2,6 +2,20 @@ Welcome to the BCP_design wiki!
 
 # Demo Disc Images
 
+## bcp_latest.ssd ##
+
+This contains a pre-built version of the latest sources, and will be updated whenever they are: https://github.com/JulieMontoya/BCP_design/blob/master/beebasm/bcp_latest.ssd
+
+## bcp_utils.ssd ##
+
+This contains the latest versions of the utility programs.  Note that these are built against BBC-native builds of the BCP library code, and thus probably are using slightly out-of-date code; but everything is called through static entry points, and it is believed there is no dependence on workspace locations being static across versions as long as the BASIC programs are actually pre-initialising the right places.
+
+https://github.com/JulieMontoya/BCP_design/blob/master/utils/bcp_utils.ssd
+
+It is possible to create a PCB design from a wiring list and produce photoplot and drill files  (as used for manufacturing)  which display correctly in every on-line viewer the author has tried.  (However, it must be borne in mind that the current state of the design application is such that this can only be done strictly in sequence and must be right first time.  Editing connections already made on screen is to be worked on next.)
+
+# OLD STUFF #
+
 ## bcpdemo2.ssd ##
 
 This contains the build files up to version 23 of the new "playable demo".
@@ -14,7 +28,7 @@ This contains the new version of the design application code and build files, an
 
 Latest preview (2020-10-08).
 
-#BBC Native Build Disc Images#
+# BBC Native Build Disc Images #
 
 ## bcp_beeb_build3.ssd ##
 
