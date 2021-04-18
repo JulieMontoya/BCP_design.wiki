@@ -32,4 +32,62 @@ _LED5_    |    _2_ | _LED, 5mm._
 _LED5-3_  |    _3_ | _LED, 5mm., 3 pins_
 _TO220-5_ |    _5_ | _5-pin TO220 package, for power amplifier or switching voltage regulator_
 
-See elsewhere for details of how to add new footprints to the library.
+# Adding New Footprints #
+
+First of all, you will need to plan your new component footprint on paper; you will need to know the positions of each pin, the aperture shapes to use for the pads on the mounted and opposite sides and the hole size to be drilled, if any.  Each pin has a pair of X and Y co-ordinates relative to the nominal centre of the component, which are stored internally in thousandths of an inch.  A component can also have a silkscreen outline drawn on its side of the board; its vertices have co-ordinates described likewise.  A legend will also be drawn on the board; it needs a starting point, which is the top left corner of the text, a size  (currently the photoplotting program only supports one text size)  and a rotation angle.  Lastly there needs to be a boundary rectangle which encompasses the entire component, extending to the outermost edges of the pads furthest from the centre; and a name of up to 7 characters completes the ensemble.
+
+Knowing all this, it is not difficult to create your own footprint definitions.  The internal format is described extensively [here](https://github.com/JulieMontoya/BCP_design/wiki/The-Footprints-Database) but probably the easiest way is to edit the footprint generating program `FPGEN` on the utilities disc.  This contains a series of `DATA` statements which are used to build up the definition of each component footprint within the database.
+
+An example footprint definition follows:
+```
+20610DATA"CP2X1",2,-150,-50,150,50,-150,150,0,1,2
+20620DATA-100,0,5,5,10
+20630DATA100,0,5,5,10
+20640DATA"M",-150,-50
+20650DATA"C",150,50
+```
+This breaks down as follows:
++ **"CP2X1"** -- the footprint name (up to 7 characters).
++ **2** -- the number of pins in the component, plus 128 if it is a surface mount device
++ **-150,-50,150,50** -- the left, bottom, right and top co-ordinates of the bounding rectangle, in thou
++ **-150,150,0,1** -- the X and Y co-ordinates of the legend in thou, the rotation angle and the size (the photoplot utility has a problem in this incarnation, and treats this as always = 1)
++ **2** -- the number of vertices in the silkscreen outline.
++ **-100,0,5,5,10** -- the X and Y co-ordinates in thou of pin 1, the pad shape  (aperture code)  on the mounted side, the pad shape on the opposite side and the drill diameter in tenths of a millimetre
++ **100,0,5,5,10** -- likewise pin 2.
++ **"M",-150,-50** -- move to (-150, -50) thou
++ **"C",150,50** -- close shape to (150, 50) thou.
+
+Note that the header line includes the number of pins and the number of vertices in the silkscreen outline, so the program knows exactly how much DATA to expect; there is no need for any delimiters between sections.  
+
+**Footprint names** may be up to 7 characters.  Some of the ones used here are based on a shortened form of the stores codes used by one of the author's former employers; for instance "Capacitor, Polyester, 2 by 1 Veroboard holes".  (Veroboard holes, = 100 thou = 2.54mm., are a convenient measuring unit when space is limited!)
+
+The **bounding rectangle** should include the silkscreen outline and the extreme edges of all pads.  Co-ordinates are relative to the component centre, with a 1 thou resolution and a maximum range of -2048 to 2047.
+
+**Pin co-ordinates** are relative to the component centre, with a 1 thou resolution and a maximum range of -2048 to 2047.  A pin also has:
++ An aperture code (1-15) for the pad on the side of the board where it is mounted
++ An aperture code (1-15, or 0 for no pad on the reverse of a surface-mounted device) for the pad on the opposite side of the board
++ A hole diameter, given in tenths of a millimetre.
+
+**Silkscreen co-ordinates** are relative to the component centre, with a 2 thou resolution  (the program will automatically round odd numbers down).  Each co-ordinate pair also has one of four plot modes, as follows:
++ **M** -- Move  (and remember this point, to allow a closed shape to be drawn saving a vertex).  
++ **D** -- Draw; draws a line from the last point visited to the co-ordinates supplied.
++ **T** -- Triangle  (using last 2 points visited as other two vertices).  A solid rectangle may be drawn by visiting the corners in a Z shape, move - move - triangle - triangle.
++ **C** -- Close.  Draws a line to the given co-ordinates, then on to the point specified in the last **M** instruction; this allows a shape to be specified with one fewer instruction.  As a further economy, **C** immediately after **M** draws an outline rectangle using the two points as opposite corners.
+
+Simply follow the existing syntax to convert a design on paper to the format used by the program!
+
+### Pin Ordering ###
+
+The wiring list format is based on SPICE and as such, certain components must have their pins numbered in a specific order:
++ Electrolytic capacitors must have the positive terminal as pin 1, and the negative terminal as pin 2
++ Diodes (including Zeners and LEDs) must have the anode as pin 1, and the cathode as pin 2
++ Transistors must have the collector as pin 1, base as pin 2 and emitter as pin 3
++ FETs must have the drain as pin 1, gate as pin 2 and source as pin 3
+
+## Hints and Tips ##
+
+Some knowledge of the 39.37 times table probably will not go amiss!  But you can use the computer to do a lot of the maths for you.  While you are in BASIC, you can run a series of immediate mode commands to `PRINT` several sums to the screen  (even using a `FOR`-`NEXT` loop to compute a series of values for regularly-spaced pins);  then enter lines of DATA into the program using the cursor keys to COPY the answers from the screen.
+
+If you get a `Type mismatch` error, this almost certainly indicates too much or too little data somewhere; the program was expecting a number but got a string, or vice versa.
+
+Make a temporary copy of the program, delete all the existing `DATA` lines and start your own DATA at a line number after the end of the original program.  This will save time rebuilding largely-unchanged data.  Then you can use `*SPOOL` filename to create a file on disc, `LIST` just your DATA statements, `*SPOOL` to stop spooling; then re-`LOAD` the original and `*EXEC` your added data lines into the program.
