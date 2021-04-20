@@ -10,7 +10,7 @@ _D {component} e.g. D R1 will draw just that component._
 
 ## VIEWPORT (V)
 
-The V command moves the viewport over the design, allowing a portion to be worked on.  The viewport is 1280 logical pixels wide, or 320 physical pixels.  The OS command (q.v.) determines what real world distance this represents.
+The **V** command moves the viewport over the design, allowing a portion to be worked on.  The viewport is 1280 logical pixels wide, or 320 physical pixels.  The **OS** command (q.v.) determines what real world distance this represents.
 
 * **VL** Viewport Left.  If a number is given, that will be treated as the distance to move, in thou; if no parameter is given, the viewport will be moved by half its width.
 * **VR** Viewport Right.  Likewise.
@@ -119,17 +119,27 @@ Note for testers:  If you load in a design database saved by an earlier version,
 
 ## OPTIONS (O) ##
 
-The O command sets various options relating to how things are displayed on screen.
+The O command, with various modifiers, sets options relating to how things are displayed on screen.
 
-* **OL** Layers.  This takes as a parameter a string of 1 and 0 (Y and N also work), and uses them to set the visibility of layers. Each bit in the binary number corresponds to a layer as follows: 3 (eights) = topside copper, 2 (fours) = underside copper, 1 (twos) = topside silkscreen, 0 (units) = underside silkscreen.
+### OL -- LAYERS ###
++ **OL {[0|1|N|n|Y|y]}...**
++ e.g. **OL NYYY**
 
-* **OS** Scale.  This takes two parameters which are, respectively, the multiplier and the divisor for scaling thous to logical pixels.  **NB** You need to do **VH** after **OS** -- this will be addressed shortly.
+This takes as a parameter a string of 1 and 0 (Y and N also work; in fact, any character with an odd ASCII code will be treated as 1, and any even ASCII code will be treated as 0), and uses them to set the visibility of layers. Each bit in the binary number corresponds to a layer as follows: 3 (eights) = topside copper, 2 (fours) = underside copper, 1 (twos) = topside silkscreen, 0 (units) = underside silkscreen. Higher numbered layers not explicitly mentioned are assumed to be _on!_ This means **OL A** will turn on **ALL** layers.
 
-* **OV** Visibility.  This takes a string of characters which affect the way various features are drawn, as follows:
- **P** = **P**ads -- causes pads and vias to be drawn as outlines; **p** causes pads to be filled.
- **D** = **D**ifferent -- causes pads on the topside only to be drawn when they have a different D-code from the corresponding pad on the underside; **d** draws pads always.
- **T** = **T**racks -- causes tracks to be represented by parallel lines  (which probably will not join up properly on the diagonals, but it's fast ;) ); **t** causes tracks to be represented as wide lines.
- **L** = **L**egends -- causes component legends to be hidden; **l** causes legends to be shown.
+### OS -- SCALE ###
++ **OS {multiplier} {divisor}**
+
+This takes two parameters which are, respectively, the multiplier and the divisor for converting thous to logical pixels.  For instance, **OS 4 5** -- the default in a fresh build -- means "multiply thous by 4 and divide by 5 to get logical pixels".  Thus the 1280 logical pixels across the screen represent 1600 thou = 1.6 inches = 40.64mm.  **NB** You need to do **VH** after **OS** -- this will be addressed shortly.
+
+### OV -- VISIBILITY ###
++ **OV [P|p][D|d][T|t][L|l]**
+
+This takes a string of characters which affect the way various features are drawn, as follows:
++ **P** = **P**ads -- causes pads and vias to be drawn as outlines; **p** causes pads to be filled.
++ **D** = **D**ifferent -- causes pads on the topside only to be drawn when they have a different D-code from the corresponding pad on the underside; **d** draws pads always.
++ **T** = **T**racks -- causes tracks to be represented by parallel lines  (which probably will not join up properly on the diagonals, but it's fast ;) ); **t** causes tracks to be represented as wide lines.
++ **L** = **L**egends -- causes component legends to be hidden; **l** causes legends to be shown.
 
 LETTER | MENMONIC  | MEANING
 -------|-----------|------------------------------------------
