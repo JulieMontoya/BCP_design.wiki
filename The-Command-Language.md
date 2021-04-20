@@ -21,7 +21,13 @@ The V command moves the viewport over the design, allowing a portion to be worke
 
 ## MOVE (M)
 
-The M command moves components about on screen.  It expects a component designator as its parameter.  That component  (represented on screen by its boundary rectangle, with a dot at the centre of pin one)  can then be moved about on the screen using the following keys:
+The M command moves components about on screen.  It usually expects a component designator as its parameter.
+
++ **M {component}** -- move the selected component.
++ **M** -- repeats a move.  (Strictly: moves the last component mentioned.  If you have done anything but **M** in the meantime, this may have been updated.)
++ **MN** -- Move Next.  Advances along the parts list, wrapping back to the beginning at the end.
+
+The component  (represented on screen by its boundary rectangle, with a dot at the centre of pin one)  can then be moved about on the screen using the following keys:
 
 ### KEYS
 
