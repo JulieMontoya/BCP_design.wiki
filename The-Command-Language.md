@@ -10,7 +10,7 @@ _D {component} e.g. D R1 will draw just that component._
 
 ## VIEWPORT (V)
 
-The V command moves the viewport over the design, allowing a portion to be worked on.  The viewport is 1280 logical pixels wide, or 320 physical pixels.  
+The V command moves the viewport over the design, allowing a portion to be worked on.  The viewport is 1280 logical pixels wide, or 320 physical pixels.  The OS command (q.v.) determines what real world distance this represents.
 
 * **VL** Viewport Left.  If a number is given, that will be treated as the distance to move, in thou; if no parameter is given, the viewport will be moved by half its width.
 * **VR** Viewport Right.  Likewise.
@@ -42,6 +42,8 @@ The component  (represented on screen by its boundary rectangle, with a dot at t
 **7**, **8**, **9**, **0** : Set grid spacing  (step)  5, 25, 50, 100 thou.
 
 _F : Forget -- abandon placing part and select another_
+
+**H** : Home -- move to centre of viewport
 
 **Space** : Display mounting side, rotation angle and co-ordinates (in thou)
 
