@@ -2,15 +2,15 @@ Commands consist of a letter, a series of optional modifiers, and optional param
 
 If a file operation goes wrong, or a command cannot be made sense of, the program will exit to BASIC with a meaningful error message.
 
-## DRAW (D)
+## DRAW (D) ##
 
 The D command takes no modifiers and no parameters.  It simply draws all components that are visible within the viewport.
 
 _D {component} e.g. D R1 will draw just that component._
 
-## VIEWPORT (V)
+## VIEWPORT (V) ##
 
-The **V** command moves the viewport over the design, allowing a portion to be worked on.  The viewport is 1280 logical pixels wide, or 320 physical pixels.  The **OS** command (q.v.) determines what real world distance this represents.
+The **V** command moves the viewport over the design, allowing a portion to be worked on.  The viewport is 1280 logical pixels wide, or 320 physical pixels  (160 pixels on a Model B).  The **OS** command (q.v.) determines what real world distance this represents.
 
 * **VL** Viewport Left.  If a number is given, that will be treated as the distance to move, in thou; if no parameter is given, the viewport will be moved by half its width.
 * **VR** Viewport Right.  Likewise.
@@ -19,7 +19,7 @@ The **V** command moves the viewport over the design, allowing a portion to be w
 * **VH** Viewport Home.  This does not take a parameter, but sets the viewport to its default, home position.
 * **V** If no modifier is given  (or if an unrecongised modifier is given),  the bottom left and top right co-ordinates of the viewport are displayed.
 
-## MOVE (M)
+## MOVE (M) ##
 
 The M command moves components about on screen.  It usually expects a component designator as its parameter.
 
@@ -29,7 +29,7 @@ The M command moves components about on screen.  It usually expects a component 
 
 The component  (represented on screen by its boundary rectangle, with a dot at the centre of pin one)  can then be moved about on the screen using the following keys:
 
-### KEYS
+### KEYS ###
 
 **Z**, **X**, **:**, **/** : directions.
 
@@ -61,15 +61,16 @@ The **R** command draws "rat nest" lines showing which component pins are connec
 
 _* **R {component} {pin} {pin} ...** -- draws rat nest lines connected to each given pin of the component._
 
-## WIRE (W)
+## WIRE (W) ##
 
 The W command allows you to route connections.  This works as though there were a piece of elastic from the starting point to the destination, which can be passed around pins to insert vertices.
 
 * **W {component} {pin}** e.g. W R2 1 begins routing from R2 pin 1.
 * **W {component} {pin} {component} {pin}** e.g. W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  (If the pin given is not connected to the wanted circuit node, BCP will search forwards through the wiring list for the next connected pin.)
 * **W {component} {pin} {component}** e.g. W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2, or the next connected pin in the wiring list, already selected as destination.  (In other words, it is equivalent to specifying pin 1 of the destination component and relying on BCP to search for the next connected pin.)
+* **WN** -- **W**ire **N**ext.  Steps forward through the wiring list from the last pin used as a beginning of a route  (i.e. usually, to the next pin of the same component)  and begin wiring from the next pin; beginning the search for a destination pin from the most recently used destination pin.  This probably will be connected to the wrong node, but BCP will always search for a pin connected to the correct node.
 
-### KEYS
+### KEYS ###
 
 **Z**, **X**, **:**, **/** : directions.
 
@@ -93,7 +94,9 @@ The W command allows you to route connections.  This works as though there were 
 
 _Please ignore_
 
-_WN : Wire Next.  Begins routing from the next pin on the current part  (or pin 1 of the next part, if that was the last pin.)_
+_**WC** -- **W**ire **C**orresponding.  Steps forward through the wiring list to the next_ component _and begins wiring from the corresponding numbered pin.  For example, if you just wired from R2 pin 2, **WC** will begin wiring from R3 pin 2  (assuming R3 was next in the wiring list).  If the next component has fewer pins than the previous one, wiring will originate from pin 1.  The destination pin will be determined as **WN**  (it actually jumps to the same code)._
+
+_WF : Wire Forwards.  Uses previous destination as origin for new route._
 
 _WT : Wire from T-junction.  Begins routing from the saved T-junction point._
 
@@ -119,18 +122,21 @@ Note for testers:  If you load in a design database saved by an earlier version,
 
 ## OPTIONS (O) ##
 
-The O command, with various modifiers, sets options relating to how things are displayed on screen.
+O takes various modifiers which each have their own parameters, and probably should be thought of as a series of related commands, as opposed to a single command, to set options relating to how things are displayed on screen.
 
 ### OL -- LAYERS ###
 + **OL {[0|1|N|n|Y|y]}...**
 + e.g. **OL NYYY**
 
-This takes as a parameter a string of 1 and 0 (Y and N also work; in fact, any character with an odd ASCII code will be treated as 1, and any even ASCII code will be treated as 0), and uses them to set the visibility of layers. Each bit in the binary number corresponds to a layer as follows: 3 (eights) = topside copper, 2 (fours) = underside copper, 1 (twos) = topside silkscreen, 0 (units) = underside silkscreen. Higher numbered layers not explicitly mentioned are assumed to be _on!_ This means **OL A** will turn on **ALL** layers.
+This takes as a parameter a string of 1 and 0 (Y and N also work; in fact, any character with an odd ASCII code will be treated as 1, and any even ASCII code will be treated as 0), and uses them to set the visibility of layers within the design. Each bit in the binary number corresponds to a layer as follows: 3 (eights) = topside copper, 2 (fours) = underside copper, 1 (twos) = topside silkscreen, 0 (units) = underside silkscreen. Higher numbered layers not explicitly mentioned are assumed to be _on!_ This means **OL A** will turn on **ALL** layers.
 
 ### OS -- SCALE ###
 + **OS {multiplier} {divisor}**
++ **OS**
 
-This takes two parameters which are, respectively, the multiplier and the divisor for converting thous to logical pixels.  For instance, **OS 4 5** -- the default in a fresh build -- means "multiply thous by 4 and divide by 5 to get logical pixels".  Thus the 1280 logical pixels across the screen represent 1600 thou = 1.6 inches = 40.64mm.  **NB** You need to do **VH** after **OS** -- this will be addressed shortly.
+This takes two parameters which must be positive integers representing, respectively, the multiplier and the divisor for converting thous in the design to logical pixels on the screen.  For instance, **OS 4 5** -- the default in a fresh build -- means "multiply thous by 4 and divide by 5 to get logical pixels".  Thus the 1280 logical pixels across the screen represent 1600 thou = 1.6 inches = 40.64mm.  **NB** You need to do **VH** after **OS** -- this will be addressed shortly.  
+
+If no parameters are given, the current multiplier and divisor will be displayed, e.g.  `M16 D25` .
 
 ### OV -- VISIBILITY ###
 + **OV [P|p][D|d][T|t][L|l]**
