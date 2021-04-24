@@ -131,16 +131,18 @@ Note that the **`OL`** command sets all higher layers not given to 1.  This shou
 
 ## Pad Mode ##
 
-The value at `padmode` is a bit vector, set by the **`OV`** command, and has the following meanings:
+The value at `padmode` is a bit vector which affects the details of how component footprints and tracks are drawn on screen.  The bits within it are set by the **`OV`** command and under program control, and have the following meanings:
 
-Bit | Meaning
-----|---------
-7   | 1 = draw pads as outlines
-7   | 0 = draw pads solid
-6   | 1 = only draw topside pads if different shape from underside
-6   | 0 = always draw topside pads
-5   | 1 = draw tracks as outlines
-5   | 0 = draw tracks solid
-4   | 1 = suppress display of component legends
-4   | 0 = always display legends
 
+Bit | Meaning if 0             | Meaning if 1
+----|--------------------------|----------------------
+7   | draw Pads solid          | draw pads as outlines
+6   | always draw topside pads | draw topside pads only if Different shape
+5   | draw Tracks solid        | draw tracks as outlines
+4   | display Legends          | suppress legends
+3   |                          |
+2   |                          |
+1   |                          |
+0   | honour colour changes    | ignore colour changes when drawing
+
+Pad mode bit 0 is normally set to 0.  It is set to 1, and the equivalent of `GCOL 0,0` issued, when erasing footprints and tracks that have already been drawn on the screen.  Drawing them again will cause them to be erased  (possibly along with other things, which is why we have a redraw command).  
