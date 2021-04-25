@@ -32,6 +32,12 @@ Note that if you edited the aperture definitions, you will need to copy them ove
 
 Once you have a usable design file that can be loaded into the design program on the main disc using the L command, you can modify the BASIC program on the design disc to load it by default.  The command language reference may be found [here](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language).
 
+# WHAT'S NEW #
+
+## 2021-04-25 ##
+
+Latest version now supports extensions to the **W** command.  See [here](https://github.com/JulieMontoya/BCP_design/wiki/The-Command-Language) for details.  Also fixes an embarrassing problem with nodes not being counted on **L**OADing a design. 
+
 # OLD STUFF #
 
 ## bcpdemo2.ssd ##
