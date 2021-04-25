@@ -69,6 +69,7 @@ The W command allows you to route connections.  This works as though there were 
 * **W {component} {pin} {component} {pin}** e.g. W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  (If the pin given is not connected to the wanted circuit node, BCP will search forwards through the wiring list for the next connected pin.)
 * **W {component} {pin} {component}** e.g. W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2, or the next connected pin in the wiring list, already selected as destination.  (In other words, it is equivalent to specifying pin 1 of the destination component and relying on BCP to search for the next connected pin.)
 * **WN** -- **W**ire **N**ext.  Steps forward through the wiring list from the last pin used as a beginning of a route  (i.e. usually, to the next pin of the same component)  and begin wiring from the next pin; beginning the search for a destination pin from the most recently used destination pin.  This probably will be connected to the wrong node, but BCP will always search for a pin connected to the correct node.
+* **WU =** -- **W**iring **U**ndo.  This simply rips up and removes the last route added.  It will be erased from the screen by drawing over it with the background colour, and internal pointers updated to mark the space it once occupied as free for the next route.
 
 ### KEYS ###
 
