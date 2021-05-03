@@ -14,6 +14,30 @@ https://github.com/JulieMontoya/BCP_design/blob/master/utils/bcp_utils.ssd
 
 It is possible to create a PCB design from a wiring list and produce photoplot and drill files  (as used for manufacturing)  which display correctly in every on-line viewer the author has tried.  (However, it must be borne in mind that the current state of the design application is such that this can only be done strictly in sequence and must be right first time.  Editing connections already made on screen is to be worked on next.)
 
+## bcp_raspberry_pi_datasette.ssd ##
+There is a worked example disc image [here](https://github.com/JulieMontoya/BCP_design/blob/master/bcp_raspberry_pi_datasette.ssd) with a version of a circuit to interface a Raspberry Pi to a Commodore computer to emulate a Commodore Datasette -- see [here](https://github.com/RhinoDevel/cbmtapepi/blob/v1.7.0/README.md) and [here](https://www.vintage-radio.net/forum/showthread.php?t=179630) for what this is about.  
+
+### Files on the Pi Datasette Disc ###
+
+Filename  | Description
+----------|-----------------------------------------------------------------
+!BOOT     | Boot script; initialises workspace from `M.PAGEA` and runs DT42K
+M.M13D58  | Machine code for maths and database, used by `APER` and `WL2DES`
+M.G51     | Machine code for graphics library, used by `APER`
+M.DCODES  | Aperture definitions
+M.PAGEA   | Aperture definitions and workspace state
+ALLCODE   | Machine code for design application and libraries
+L.MINVARS | Minimal subset of variables with entry points and workspace locations
+DT42K     | Design application test program
+APER      | Aperture editor
+FPGEN     | Footprint generator
+D.FTPRNT  | Master footprint library, used by `WL2DES`
+WL2DES    | Wiring list to design utility
+W.PDS0A   | Wiring list for Raspberry Pi Datasette
+D.PDS0A   | Design file for Raspberry Pi Datasette
+FPGEN0    | Old version of `FPGEN` missing some footprints
+L.MORE_FP | BASIC lines to add some footprints to FPGEN
+
 # QUICK START #
 
 Download the main and utilities disc images.  Run the footprints generator and aperture editor to see what you will need to add for yourself.  Design  (on paper)  any new footprints that will be required in your design  (and any apertures that will also be required)  and see [here](https://github.com/JulieMontoya/BCP_design/blob/master/utils/README.MD) to find out how to extend the `FPGEN` program; then `RUN` it and `*SAVE` your footprint library.
