@@ -64,6 +64,12 @@ This is a program which takes a wiring list  (either from a separate file or fro
 
 This program does the opposite of the above  (but note that component values are not saved anywhere and will be missing from the output file; BCP does not care about this, but a circuit simulation program will).  Output may be to the screen or to a disc file.
 
+# CHECK -- Connection Checker #
+
+This program takes a design file and looks at every waypoint along every routed track; any waypoint that represents a component pin is marked in memory.  After reading all routes, a list is displayed of any pins of components _not_ connected to any routed track.
+
+If the program is run in `MODE 4` then the design will be loaded into screen memory and a text window created below it  (you may have to adjust the program accordingly if your design file is large).  The area which would normally be used to store the circuit nodes to which each pin is connected is used instead to indicate the status of each pin  (connected to a route or not);  it gets zeroed out after the design is loaded, then the memory location corresponding to each pin is set to &FF as it is found on a route.
+
 # PHPLOT -- Photoplot #
 
 This program generates photoplot and CNC drill files suitable for manufacture of your PCB.
