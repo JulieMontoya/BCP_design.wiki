@@ -68,11 +68,26 @@ The W command allows you to route connections.  This works as though there were 
 + **W {component} {pin}** e.g. W R2 1 begins routing from R2 pin 1.
 + **W {component} {pin} {component} {pin}** e.g. W R2 1 R1 2 begins routing from R2 pin 1 with R1 pin 2 already selected as destination.  (If the pin given is not connected to the wanted circuit node, BCP will search forwards through the wiring list for the next connected pin.)
 + **W {component} {pin} {component}** e.g. W R2 1 R1 begins routing from R2 pin 1 with the first found connected pin on R2, or the next connected pin in the wiring list, already selected as destination.  (In other words, it is equivalent to specifying pin 1 of the destination component and relying on BCP to search for the next connected pin.)
-+ **WN** -- **W**ire **N**ext.  Steps forward through the wiring list from the last pin used as a beginning of a route  (i.e. usually, to the next pin of the same component)  and begin wiring from the next pin; beginning the search for a destination pin from pin 1 of the most recently used destination component.  This probably will be connected to the wrong node, but BCP is going to search for a pin connected to the correct node.  Starting from pin 1 means the pin will be found within that component by the forward search, even if it is connected to a lower-numbered pin than the previous destination  (which may be the case e.g. on the right hand side of an IC).
+
+### WN -- WIRE NEXT ###
+
++ **WN** steps forward through the wiring list from the last pin used as a beginning of a route  (i.e. usually, to the next pin of the same component)  and begin wiring from the next pin; beginning the search for a destination pin from pin 1 of the most recently used destination component.  This probably will be connected to the wrong node, but BCP is going to search for a pin connected to the correct node.  Starting from pin 1 means the pin will be found within that component by the forward search, even if it is connected to a lower-numbered pin than the previous destination  (which may be the case e.g. on the right hand side of an IC).
+
+### WC -- WIRE CORRESPONDING ###
+
 + **WC** -- **W**ire **C**orresponding.  Steps forward through the wiring list from the last pin used as the beginning of a route to the next _component_ and begins wiring from the corresponding numbered pin.  For example, if you just wired from R2 pin 2, **WC** will begin wiring from R3 pin 2  (assuming R3 was next in the wiring list).  If the next component has fewer pins than the previous one, wiring will originate from pin 1.  The destination pin will be determined as **WN**  (it actually jumps to the same code).
-+ **WO** -- **W**ire **O**nwards.  Begins routing from the last destination pin.
-+ **WT** -- **W**ire **T**hrough.  Begins routing from the _next_ pin on the last destination component  (wrapping around to the first pin of it).  For example, if you just wired to R2 pin 1, **WT** will begin wiring from R2 pin 2.  This is useful for wiring onward through series resistors.  
-+ **WU** -- **W**iring **U**ndo.  This simply rips up and removes the last route added.  It will be erased from the screen by drawing over it with the background colour, and internal pointers updated to mark the space it once occupied as free for the next route.  If the screen is unreadable for the gaps left behind, you can redraw it with the **D** command.
+
+### WO -- WIRE ONWARDS ###
+
++ **WO** begins routing from the last destination pin.
+
+### WT -- WIRE THROUGH
+
++ **WT** begins routing from the _next_ pin on the last destination component  (wrapping around to the first pin of it).  For example, if you just wired to R2 pin 1, **WT** will begin wiring from R2 pin 2.  This is useful for wiring onward through series resistors.  
+
+### WU -- WIRING UNDO ###
+
++ **WU** simply rips up and removes the last route added.  It will be erased from the screen by drawing over it with the background colour, and internal pointers updated to mark the space it once occupied as free for the next route.  If the screen is unreadable for the gaps left behind, you can redraw it with the **D** command.
 
 ### EXAMPLE SHOWING USE OF MODIFIERS ###
 Suppose your wiring list included this snippet:
