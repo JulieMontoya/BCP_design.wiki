@@ -15,7 +15,13 @@ https://github.com/JulieMontoya/BCP_design/blob/master/utils/bcp_utils.ssd
 It is possible to create a PCB design from a wiring list and produce photoplot and drill files  (as used for manufacturing)  which display correctly in every on-line viewer the author has tried.  (However, it must be borne in mind that the current state of the design application is such that this can only be done strictly in sequence and must be right first time.  Editing connections already made on screen is to be worked on next.)
 
 ## bcp_raspberry_pi_datasette.ssd ##
-There is a worked example disc image [here](https://github.com/JulieMontoya/BCP_design/blob/master/bcp_raspberry_pi_datasette.ssd) with a version of a circuit to interface a Raspberry Pi to a Commodore computer to emulate a Commodore Datasette -- see [here](https://github.com/RhinoDevel/cbmtapepi/blob/v1.7.0/README.md) and [here](https://www.vintage-radio.net/forum/showthread.php?t=179630) for what this is about.  
+There is a worked example disc image [here](https://github.com/JulieMontoya/BCP_design/blob/master/bcp_raspberry_pi_datasette.ssd) with a version of a circuit to interface a Raspberry Pi to a Commodore computer  (PET, VIC-20, 64, 128, 16 or Plus+4)  to emulate a Commodore Datasette -- see [here](https://github.com/RhinoDevel/cbmtapepi/blob/v1.7.0/README.md) and [here](https://www.vintage-radio.net/forum/showthread.php?t=179630) for what this is about.  
+
+### Obligatory Screenshots ###
+The first picture shows components placed but not yet wired.  The second picture shows tracks wired up roughly, all with 90 degree bends.
+
+![Components placed, not yet routed](https://github.com/JulieMontoya/BCP_design/blob/master/screenshots/bcp_rpi_datasette_1s.png?raw=true)
+![All tracks routed](https://github.com/JulieMontoya/BCP_design/blob/master/screenshots/bcp_rpi_datasette_2s.png?raw=true)
 
 ### Files on the Pi Datasette Disc ###
 
