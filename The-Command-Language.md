@@ -89,6 +89,15 @@ The W command allows you to route connections.  This works as though there were 
 
 + **WU** simply rips up and removes the last route added.  It will be erased from the screen by drawing over it with the background colour, and internal pointers updated to mark the space it once occupied as free for the next route.  If the screen is unreadable for the gaps left behind, you can redraw it with the **D** command.
 
+### WE -- WIRING EDIT ###
+
++ **WE {component} {pin}**
++ **WE {node}**
+
+A route segment connected to the specified node  (which may be given directly or by specifying a component and pin)  is highlit.  Press **N** to select the **N**ext route segment, **K** to kill it  (i.e., delete it from the database)  or RETURN to exit.
+
+_This will be improved, eventually._
+
 ### EXAMPLE SHOWING USE OF MODIFIERS ###
 Suppose your wiring list included this snippet:
 ```
