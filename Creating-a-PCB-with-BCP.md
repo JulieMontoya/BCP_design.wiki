@@ -1,10 +1,8 @@
-The first thing you will need, obviously, is a wiring diagram!  You will require at least one pristine copy, and several more which you will need to scribble on.  You may also need data sheets for the parts in your design if you have to create any new footprints.  (We took especial care to ensure that at least one vital part was not included in the master footprint file   ;) )  A list of footprints already included on the BCP utilities disc is available [on this page](https://github.com/JulieMontoya/BCP_design/wiki/The-Footprints-Database), which also explains how to add your own new ones.
-
 ## Initial Requirements
 
 * A wiring diagram!  (At least one pristine copy, and several more to scribble on.)
-* A printout of the footprints in the master footprint file.
-* Data sheets for the parts in your design if you have to create any new footprints.  (We took especial care to ensure that at least one vital part was not included in the master footprint file   ;) )
+* A printout of the footprints in the master footprint file on the BCP utilities disc; see [this page](https://github.com/JulieMontoya/BCP_design/wiki/The-Supplied-Footprints), which also explains how to add new ones of your own.  (We took especial care to ensure that at least one vital part was not included in the master footprint file   ;) )
+* Data sheets for any parts in your design  (or physical examples that you can pick up and measure)  for which you have to create any new footprints.
 * Coloured pens or pencils.
 
 BCP does not have any schematic capture abilities  (yet .....),  so you will have to prepare your wiring list "the old-fashioned way".  Begin by assigning a unique number to every node on the wiring diagram.  The main ground rail by convention is always node 0.  (The author's personal preference is then to begin numbering nodes after pins on the largest IC, but this is entirely a matter of individual taste.)  
